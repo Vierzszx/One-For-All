@@ -6,6 +6,7 @@ use App\Http\Controllers\AutentikasiController;
 use App\Http\Controllers\KegiatanController;
 use App\Http\Middleware\PastikanAdminLembaga;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\PendaftaranController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -40,7 +41,7 @@ Route::get('/admin/kegiatan/{id}/edit', [KegiatanController::class, 'edit'])
     ->whereNumber('id')
     ->name('kegiatan.edit');
 
-Route::put('/admin/kegiatan{id}', [KegiatanController::class, 'update'])
+Route::put('/admin/kegiatan/{id}', [KegiatanController::class, 'update'])
     ->middleware(['auth', PastikanAdminLembaga::class])
     ->whereNumber('id')
     ->name('kegiatan.update');
@@ -56,6 +57,11 @@ Route::get('/katalog', [KatalogController::class, 'index'])
 Route::get('/katalog/{id}', [KatalogController::class, 'show'])
     ->whereNumber('id')
     ->name('katalog.show');
+
+Route::get('/katalog/{id}/daftar', [PendaftaranController::class, 'buka'])
+    ->middleware('auth')
+    ->whereNumber('id')
+    ->name('pendaftaran.buka');
 
 Route::patch('/admin/kegiatan/{id}/nonaktifkan', [KegiatanController::class, 'nonaktifkan'])
     ->middleware(['auth', PastikanAdminLembaga::class])
