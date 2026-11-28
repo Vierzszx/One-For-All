@@ -41,7 +41,7 @@ Route::get('/admin/kegiatan/{id}/edit', [KegiatanController::class, 'edit'])
     ->whereNumber('id')
     ->name('kegiatan.edit');
 
-Route::put('/admin/kegiatan{id}', [KegiatanController::class, 'update'])
+Route::put('/admin/kegiatan/{id}', [KegiatanController::class, 'update'])
     ->middleware(['auth', PastikanAdminLembaga::class])
     ->whereNumber('id')
     ->name('kegiatan.update');
@@ -62,3 +62,8 @@ Route::get('/katalog/{id}/daftar', [PendaftaranController::class, 'buka'])
     ->middleware('auth')
     ->whereNumber('id')
     ->name('pendaftaran.buka');
+
+Route::patch('/admin/kegiatan/{id}/nonaktifkan', [KegiatanController::class, 'nonaktifkan'])
+    ->middleware(['auth', PastikanAdminLembaga::class])
+    ->whereNumber('id')
+    ->name('kegiatan.nonaktifkan');

@@ -7,14 +7,33 @@ use App\Models\Kegiatan;
 
 class KatalogController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $daftarKegiatan = Kegiatan::where('status_publikasi', 'Terbit')
+        $data = $request->validate([
+            'cari' => ['nullable', 'string', 'max:100'],
+        ], [
+            'cari.string' => 'Kata pencarian harus berupa teks.',
+            'cari.max' => 'Kata pencarian maksimal 100 karakter.',
+        ]);
+
+        $cari = trim($data['cari'] ?? '');
+
+        // Siapkan pencarian hanya untuk kegiatan yang sudah terbit.
+        $query = Kegiatan::where('status_publikasi', 'Terbit');
+
+        // Tambahkan syarat judul jika kata pencarian diisi.
+        if ($cari !== '') {
+            $query->where('judul', 'like', '%' . $cari . '%');
+        }
+
+        // Jalankan query setelah semua syarat disiapkan.
+        $daftarKegiatan = $query
             ->orderByDesc('created_at')
             ->get();
 
         return view('katalog.index', [
             'daftarKegiatan' => $daftarKegiatan,
+            'cari' => $cari,
         ]);
     }
 
