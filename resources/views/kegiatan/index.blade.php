@@ -12,7 +12,7 @@
         @media(max-width:800px){.topbar{height:auto;min-height:72px;padding:14px 20px;gap:15px;flex-wrap:wrap}.brand{font-size:22px}.nav{order:3;flex-basis:100%;justify-content:flex-start}.nav a{padding:9px 14px}.account{margin-left:auto;gap:8px}.account-copy{min-width:0}.account-copy strong{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account .avatar{display:none}.hero{padding:34px 24px 30px}.hero h1{letter-spacing:-1.5px}.stats{gap:14px;flex-wrap:wrap}.stat{min-width:210px;flex:1;padding:18px}.cards{gap:24px}}
         @media(max-width:500px){.account-copy span{display:none}.account-copy strong{max-width:100px;font-size:11px}.topbar{padding:12px 14px}.nav{gap:4px}.nav a{font-size:13px;padding:9px 12px}.hero{padding:30px 20px}.stat{min-width:100%}.content{padding:24px 18px 48px}.toolbar{margin-bottom:22px}.add-button{width:100%;justify-content:center}.cards{grid-template-columns:1fr}.poster-wrap{height:290px}}
         .event-card{width:100%;max-width:390px;height:auto;aspect-ratio:3/4;overflow:visible;background:transparent;border-radius:0;box-shadow:none;perspective:1200px;cursor:pointer;outline:none}.card-inner{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.23,1,.32,1);transform-style:preserve-3d;border-radius:28px;box-shadow:0 18px 38px -10px rgba(15,23,42,.14),0 6px 14px -4px rgba(15,23,42,.06)}.card-face{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:28px;-webkit-backface-visibility:hidden;backface-visibility:hidden}.card-front{background:#cbd5e1;border:1px solid rgba(255,255,255,.6)}.card-front .poster{width:100%;height:100%;object-fit:cover;display:block}.card-back{background:#fff;transform:rotateY(180deg);display:flex;flex-direction:column;border:1px solid rgba(226,232,240,.9)}.back-banner{position:relative;height:42%;width:100%;flex:none;overflow:hidden;background:#d1d5db}.back-banner img{width:100%;height:100%;object-fit:cover;display:block}.back-banner-tint{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,23,42,.18),rgba(15,23,42,.05))}.back-body{position:relative;z-index:1;flex:1;min-height:0;padding:18px 22px 20px;display:flex;flex-direction:column;justify-content:space-between;background:#fff}.card-body .org-line,.card-body .info-line,.card-body .card-title,.card-body .fee span,.card-body .fee strong{color:#282a39}.card-body .org-line svg,.card-body .info-line svg{color:#343cac}.card-body .edit-link{background:#292b4a;color:#fff}.card-actions{text-align:center;margin:0 0 10px}.card-footer{margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9}.poster{display:block}.brand-logo{width:40px;height:40px;display:block;object-fit:contain;flex:none}.hero{padding:32px max(4.5vw,32px) 26px}.hero h1{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-2px;margin:0 0 14px;font-weight:800}.hero p{font-size:clamp(16px,1.5vw,19px);line-height:1.45;max-width:1120px;margin:0;color:#f0f1f8}.stats{gap:48px;margin:22px auto 0}.stat{min-width:230px;padding:18px 26px}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),390px));justify-content:center;gap:clamp(24px,4vw,64px)}@media(hover:hover){.event-card:hover .card-inner{transform:rotateY(180deg)}}@media(hover:none){.event-card:hover .card-inner{transform:none}}.event-card:focus .card-inner,.event-card:focus-within .card-inner{transform:none}.event-card.is-flipped .card-inner{transform:rotateY(180deg)}@media(max-width:800px){.hero{padding:34px 24px 30px}.hero h1{letter-spacing:-1.5px}.stats{gap:14px;flex-wrap:wrap}.stat{min-width:210px;flex:1;padding:18px}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),390px));justify-content:center;gap:24px}.event-card{height:auto;aspect-ratio:3/4}}@media(max-width:500px){.hero{padding:30px 20px}.stat{min-width:100%}.content{padding:24px 18px 48px}.cards{grid-template-columns:minmax(0,390px);justify-content:center}.event-card{height:auto;aspect-ratio:3/4}}@media(prefers-reduced-motion:reduce){.card-inner{transition:none}}
-            .activity-card{width:100%;max-width:390px;aspect-ratio:3/4;transition:transform .2s ease}.activity-card:hover{transform:translateY(-3px)}.activity-poster{position:relative;width:100%;height:100%;overflow:hidden;border-radius:28px;background:#d8d8d8;box-shadow:0 14px 28px #1b1d3826}.activity-poster>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.activity-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.12) 0%,rgba(15,23,42,.44) 42%,rgba(15,23,42,.94) 100%)}.activity-status{position:absolute;z-index:2;top:18px;right:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 10px #1113}.activity-status:before{content:'';width:11px;height:11px;border-radius:50%;background:#fff}.activity-status.open{background:#4146a3}.activity-status.closed{background:#f12c32}.activity-status.draft{background:#5a666d}.activity-content{position:absolute;z-index:1;inset:0;padding:18px 22px 20px;display:flex;flex-direction:column;color:#fff}.activity-action{text-align:center;margin:0 0 13px}.activity-action .action-button{width:min(100%,242px);min-height:39px;border:0;border-radius:8px;background:#4146a3;color:white;font-size:13px;font-weight:700;cursor:pointer}.activity-action .action-button.danger{background:#f12c32}.activity-category{font-size:11px;line-height:1.4;margin:0 0 10px;color:#fff}.activity-title{font-size:19px;line-height:1.3;font-weight:700;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff}.activity-meta{font-size:12px;line-height:1.45;margin:0 0 8px;color:#f4f5fa;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.activity-description{font-size:12px;line-height:1.5;margin:2px 0 12px;color:#f4f5fa;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.activity-footer{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.activity-footer .fee span,.activity-footer .fee strong{color:#fff}.activity-footer .fee span{font-size:11px}.activity-footer .fee strong{font-size:17px}.activity-footer .edit-link{background:#f24e1e;color:#fff;padding:10px 15px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;border:0;}@media(max-width:800px){.activity-card{max-width:390px}}@media(max-width:500px){.activity-card{max-width:390px;width:100%}}
+            .activity-card{width:100%;max-width:390px;aspect-ratio:3/4;transition:transform .2s ease}.activity-card:hover{transform:translateY(-3px)}.activity-poster{position:relative;width:100%;height:100%;overflow:hidden;border-radius:28px;background:#d8d8d8;box-shadow:0 14px 28px #1b1d3826}.activity-poster>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.activity-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.12) 0%,rgba(15,23,42,.44) 42%,rgba(15,23,42,.94) 100%)}.activity-status{position:absolute;z-index:2;top:18px;right:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 10px #1113}.activity-status:before{content:'';width:11px;height:11px;border-radius:50%;background:#fff}.activity-status.open{background:#4146a3}.activity-status.closed{background:#f12c32}.activity-status.draft{background:#5a666d}.activity-content{position:absolute;z-index:1;inset:0;padding:18px 22px 20px;display:flex;flex-direction:column;color:#fff}.activity-action{text-align:center;margin:0 0 13px}.activity-action .action-button{width:min(100%,242px);min-height:39px;border:0;border-radius:8px;background:#4146a3;color:white;font-size:13px;font-weight:700;cursor:pointer}.activity-action .action-button.danger{background:#f12c32}.activity-category{font-size:11px;line-height:1.4;margin:0 0 10px;color:#fff}.activity-title{font-size:19px;line-height:1.3;font-weight:700;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff}.activity-meta{font-size:12px;line-height:1.45;margin:0 0 8px;color:#f4f5fa;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.activity-description{font-size:12px;line-height:1.5;margin:2px 0 12px;color:#f4f5fa;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.activity-footer{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.activity-footer .fee span,.activity-footer .fee strong{color:#fff}.activity-footer .fee span{font-size:11px}.activity-footer .fee strong{font-size:17px}.activity-footer .edit-link{background:#f24e1e;color:#fff;padding:10px 15px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap}@media(max-width:800px){.activity-card{max-width:390px}}@media(max-width:500px){.activity-card{max-width:390px;width:100%}}
             .activity-shade{background:linear-gradient(180deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.06) 34%,rgba(15,23,42,.78) 100%)}.activity-content{inset:auto 0 0;height:72%;padding:20px 22px;background:linear-gradient(180deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.86) 18%,rgba(15,23,42,.97) 100%)}@media(max-width:500px){.activity-content{height:76%;padding:18px}}
             .edit-modal{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:20px}.edit-modal.is-open{display:grid}.edit-modal-backdrop{position:absolute;inset:0;background:rgba(9,12,24,.72);backdrop-filter:blur(5px)}.edit-modal-dialog{position:relative;z-index:1;width:min(1450px,96vw);height:min(92vh,900px);display:grid;grid-template-columns:minmax(300px,.95fr) minmax(500px,1.05fr);overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 28px 80px #0005}.edit-modal-poster{min-height:0;background:#1b2030;overflow:hidden}.edit-modal-poster img{width:100%;height:100%;object-fit:cover;display:block}.edit-modal-form-area{overflow-y:auto;padding:34px 32px 28px;color:#1b1d38}.edit-modal-form-area h2{font-size:28px;margin:0 0 6px}.edit-modal-intro{margin:0 0 22px;color:#666b80;font-size:14px}.edit-modal-close{position:absolute;right:14px;top:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#edf0f4;color:#1b1d38;font-size:26px;line-height:1;cursor:pointer}.edit-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.edit-form-grid label{display:flex;flex-direction:column;gap:7px;color:#222743;font-size:11px;font-weight:700;text-transform:uppercase}.edit-form-grid input,.edit-form-grid textarea{width:100%;min-width:0;border:1px solid transparent;border-radius:11px;background:#eef0f4;padding:13px 15px;color:#1b1d38;font:500 14px 'DM Sans',sans-serif;text-transform:none;outline:none}.edit-form-grid input:focus,.edit-form-grid textarea:focus{border-color:#4349a7;box-shadow:0 0 0 3px #4349a71a}.edit-form-grid textarea{resize:vertical;min-height:100px}.edit-form-grid input[type=file]{padding:10px;border:1px dashed #c5cada;background:#fff}.edit-form-grid small{color:#6c7285;font-size:11px;font-weight:400;text-transform:none;line-height:1.4}.edit-full{grid-column:1/-1}.edit-payment{margin:22px 0 0;padding:14px 16px 16px;border:1px solid #dce0e8;border-radius:14px}.edit-payment legend{padding:0 8px;font-size:14px;font-weight:700}.edit-payment .edit-form-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.current-qris{display:flex;align-items:center;gap:12px;margin-top:12px;color:#555d71;font-size:12px}.current-qris img{width:68px;height:68px;object-fit:contain;border:1px solid #e1e4ea;border-radius:8px}.edit-modal-actions{display:flex;align-items:center;gap:18px;margin-top:22px}.save-edit-button,.cancel-edit-button{border:0;border-radius:11px;padding:14px 22px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}.save-edit-button{background:#1b1d38;color:#fff}.save-edit-button:disabled{opacity:.6;cursor:wait}.cancel-edit-button{background:transparent;color:#343cac;text-decoration:underline}.edit-errors{margin-bottom:16px;padding:12px 15px;border-radius:10px;background:#fee8e8;color:#9c2424;font-size:13px}.edit-errors ul{margin:6px 0 0;padding-left:20px}@media(max-width:900px){.edit-modal-dialog{grid-template-columns:minmax(220px,.7fr) minmax(420px,1.3fr)}.edit-modal-form-area{padding:28px 22px}.edit-payment .edit-form-grid{grid-template-columns:1fr 1fr}}@media(max-width:700px){.edit-modal{padding:10px}.edit-modal-dialog{width:100%;height:96vh;grid-template-columns:1fr;grid-template-rows:180px minmax(0,1fr);border-radius:18px}.edit-modal-poster img{object-position:center 35%}.edit-modal-form-area{padding:24px 18px}.edit-modal-form-area h2{font-size:23px}.edit-form-grid{grid-template-columns:1fr 1fr;gap:12px}.edit-payment .edit-form-grid{grid-template-columns:1fr}.edit-modal-actions{padding-bottom:8px}}
     body.modal-open{overflow:hidden}
@@ -24,11 +24,11 @@
     .action-button:hover,.activity-footer .edit-link:hover,.add-button:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(20,21,38,.2)}
     .action-button:not(.danger):hover{background:#34398f}
     .action-button.danger:hover{background:#d9222a}
-    .activity-footer .edit-link:hover{background:#ff5728;transform:translateY(-2px) scale(1.04)}
+    .activity-footer .edit-link:hover{background:#ff5728;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 14px 5px rgba(255,86,40,.72),0 0 28px 9px rgba(255,86,40,.38);transform:translateY(-2px) scale(1.04)}
     .add-button:hover{background:#383a60}
     .action-button:active,.activity-footer .edit-link:active,.add-button:active{transform:translateY(0) scale(.98);box-shadow:none}
     .action-button:focus-visible,.activity-footer .edit-link:focus-visible,.add-button:focus-visible{outline:3px solid #8b90ff;outline-offset:3px}
-    @media(hover:hover){.activity-card:hover{transform:translateY(-5px)}.activity-card:hover .activity-poster{box-shadow:0 24px 46px rgba(10,12,28,.48),0 10px 22px rgba(10,12,28,.3)}.activity-card:hover .activity-poster>img{transform:scale(1.05)}}
+    @media(hover:hover){.activity-card:hover{transform:translateY(-5px)}.activity-card:hover .activity-poster{box-shadow:0 24px 46px rgba(10,12,28,.48),0 10px 22px rgba(10,12,28,.3)}.activity-card:hover .activity-poster>img{transform:scale(1.025)}}
     @media(prefers-reduced-motion:reduce){.activity-card,.activity-poster,.activity-poster>img,.action-button,.activity-footer .edit-link,.add-button{transition:none}}
     /* Jaga tombol tutup tetap terpisah dari scrollbar dan judul modal. */
     .edit-modal-dialog{position:relative}
@@ -47,12 +47,74 @@
         html[data-theme="dark"] #theme-toggle{background:#34384c;color:#f3f4fb}
         html[data-theme="dark"] #theme-toggle:hover{background:#444961}
     </style>
+    <style>
+        html[data-theme="dark"] body,html[data-theme="dark"] .content{background:#262626;color:#f2f2f2}
+        html[data-theme="dark"] .topbar{background:#1f1f1f;box-shadow:0 1px 0 #333}
+        html[data-theme="dark"] .brand,html[data-theme="dark"] .nav a:not(.active),html[data-theme="dark"] .account-copy{color:#ff4f1e}
+        html[data-theme="dark"] .account-copy strong{color:#ff4f1e}
+        html[data-theme="dark"] .account-copy span{color:#858ba0}
+        html[data-theme="dark"] .nav a.active{background:#ff4f1e;color:#1b1d38}
+        html[data-theme="dark"] .nav a:not(.active):hover,html[data-theme="dark"] .nav a:not(.active):focus-visible{background:#3a2924;color:#ff6a3d}
+        html[data-theme="dark"] .avatar,html[data-theme="dark"] .icon-button{background:#3c3f45;color:#ff4f1e}
+        html[data-theme="dark"] .hero{background:linear-gradient(110deg,#76280f,#ff4f1e)}
+        html[data-theme="dark"] .hero p{color:#211b19}
+        html[data-theme="dark"] .stat{background:#3a3a3a;color:#f5f5f5;box-shadow:0 8px 22px #0003}
+        html[data-theme="dark"] .stat-label{color:#d3d3d3}
+        html[data-theme="dark"] .toolbar .add-button{background:#ff4f1e;color:#fff}
+        html[data-theme="dark"] .toolbar .add-button:hover{background:#e84619}
+        html[data-theme="dark"] .activity-poster{box-shadow:0 14px 28px #0005}
+        html[data-theme="dark"] .alert.success{background:#1d3b2b;color:#82e0a5}
+        html[data-theme="dark"] .alert.error{background:#4a2424;color:#ffb0b0}
+        html[data-theme="dark"] .edit-modal-dialog{background:#1f1f1f;color:#f2f2f2}
+        html[data-theme="dark"] .edit-modal-form-area{background:#1f1f1f;color:#f2f2f2}
+        html[data-theme="dark"] .edit-modal-intro,html[data-theme="dark"] .edit-form-grid small,html[data-theme="dark"] .current-qris{color:#929292}
+        html[data-theme="dark"] .edit-form-grid label,html[data-theme="dark"] .edit-payment legend{color:#ff4f1e}
+        html[data-theme="dark"] .edit-form-grid input,html[data-theme="dark"] .edit-form-grid textarea{background:#2b2b2b;color:#f2f2f2}
+        html[data-theme="dark"] .edit-form-grid input::placeholder,html[data-theme="dark"] .edit-form-grid textarea::placeholder{color:#858585}
+        html[data-theme="dark"] .edit-form-grid input[type=file]{background:#242424;border-color:#4a4a4a}
+        html[data-theme="dark"] .edit-payment{border-color:#414141}
+        html[data-theme="dark"] .save-edit-button{background:#ff4f1e;color:#fff}
+        html[data-theme="dark"] .cancel-edit-button{color:#ff6a3d}
+        html[data-theme="dark"] .edit-modal-close{background:#3a3a3a;color:#f2f2f2}
+        html[data-theme="dark"] .edit-errors{background:#4a2424;color:#ffb0b0}
+        html[data-theme="dark"] #theme-toggle{background:#3c3f45;color:#ff4f1e}
+        html[data-theme="dark"] #theme-toggle:hover{background:#50535a}
+        html[data-theme="dark"] .empty{background:#3a3a3a;color:#eee;border-color:#555}
+        html[data-theme="dark"] .empty h2{color:#fff}
+        html[data-theme="dark"] .empty a{background:#ff4f1e;color:#fff}
+        html[data-theme="dark"] .empty a:hover{background:#e84619;box-shadow:0 6px 16px rgba(255,79,30,.3);transform:translateY(-1px)}
+    </style>
+<style>
+body.logout-confirm-open{overflow:hidden}
+.logout-confirm{display:none;position:fixed;inset:0;z-index:5000;place-items:center;padding:20px}
+.logout-confirm.is-open{display:grid}
+.logout-confirm-backdrop{position:absolute;inset:0;background:rgba(13,15,28,.64);backdrop-filter:blur(5px)}
+.logout-confirm-dialog{position:relative;z-index:1;width:min(420px,100%);padding:30px;border-radius:22px;background:#fff;color:#1b1d38;box-shadow:0 24px 72px rgba(0,0,0,.38);text-align:center}
+.logout-confirm-icon{width:58px;height:58px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:#fff0e9;color:#f24e1e}
+.logout-confirm-icon svg{width:28px;height:28px}
+.logout-confirm-dialog h2{margin:0 0 8px;font-size:23px;line-height:1.25;font-weight:800}
+.logout-confirm-dialog p{margin:0;color:#6b7080;line-height:1.55;font-size:15px}
+.logout-confirm-actions{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.logout-confirm-actions button{min-height:44px;padding:0 20px;border:0;border-radius:10px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:transform .16s,background-color .16s,box-shadow .16s}
+.logout-confirm-cancel{background:#eef0f4;color:#1b1d38}
+.logout-confirm-yes{background:#f24e1e;color:#fff}
+.logout-confirm-actions button:hover{transform:translateY(-1px)}
+.logout-confirm-cancel:hover{background:#e3e5eb}
+.logout-confirm-yes:hover{background:#dc4318;box-shadow:0 5px 14px rgba(242,78,30,.28)}
+.logout-confirm-actions button:focus-visible{outline:3px solid #8b90ff;outline-offset:3px}
+html[data-theme="dark"] .logout-confirm-dialog{background:#2b2b2b;color:#f4f4f4}
+html[data-theme="dark"] .logout-confirm-dialog p{color:#c2c2c2}
+html[data-theme="dark"] .logout-confirm-icon{background:#3b2a24;color:#ff5728}
+html[data-theme="dark"] .logout-confirm-cancel{background:#414141;color:#f4f4f4}
+html[data-theme="dark"] .logout-confirm-cancel:hover{background:#505050}
+@media(max-width:480px){.logout-confirm-dialog{padding:26px 20px}.logout-confirm-actions{flex-direction:column-reverse}.logout-confirm-actions button{width:100%}}
+</style>
 </head>
 <body>
     <header class="topbar">
-        <a class="brand" href="{{ route('admin.dashboard') }}" aria-label="SatuTitik, Dashboard"><img src="{{ asset('assets/auth/student-imgVector5.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
+        <a class="brand" href="{{ route('admin.dashboard') }}" aria-label="SatuTitik, Dashboard"><img src="{{ asset('assets/auth/admin-imgVector1.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
         <nav class="nav" aria-label="Navigasi utama"><a href="{{ route('admin.dashboard') }}">Dashboard</a><a class="active" href="{{ route('kegiatan.index') }}" aria-current="page">Kelola Kegiatan</a></nav>
-        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><span class="account-copy"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></span><button class="icon-button" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap"><svg id="theme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 17v-2h4v-6h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg></button></form></div>
+        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><span class="account-copy"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></span><button class="icon-button" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap"><svg id="theme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h5.5a4 4 0 0 1 4 4v1h-3V7a1 1 0 0 0-1-1H7v12h5.5a1 1 0 0 0 1-1v-1h3v1a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><path d="M12 10.5h5.2l-1.9-1.9 2.1-2.1L23 12l-5.6 5.5-2.1-2.1 1.9-1.9H12v-3Z"/></svg></button></form></div>
     </header>
     <main>
         <section class="hero">
@@ -228,7 +290,7 @@
                 button.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
                 button.title = dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap';
                 icon.innerHTML = dark
-                    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+                    ? '<circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
                     : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
             }
             renderTheme();
@@ -239,5 +301,68 @@
             });
         })();
     </script>
+<div class="logout-confirm" id="logout-confirm" aria-hidden="true">
+    <div class="logout-confirm-backdrop" data-dismiss-logout></div>
+    <section class="logout-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="logout-confirm-title" aria-describedby="logout-confirm-description" tabindex="-1">
+        <div class="logout-confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg></div>
+        <h2 id="logout-confirm-title">Yakin ingin keluar?</h2>
+        <p id="logout-confirm-description">Kamu akan keluar dari akun SatuTitik.</p>
+        <div class="logout-confirm-actions"><button class="logout-confirm-cancel" type="button" data-dismiss-logout>Batal</button><button class="logout-confirm-yes" id="confirm-logout" type="button">Ya, Keluar</button></div>
+    </section>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('logout-confirm');
+    if (!modal) return;
+    var dialog = modal.querySelector('.logout-confirm-dialog');
+    var confirmButton = document.getElementById('confirm-logout');
+    var forms = document.querySelectorAll('.logout-form');
+    var pendingForm = null;
+    var opener = null;
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('logout-confirm-open');
+        pendingForm = null;
+        if (opener) opener.focus();
+    }
+    forms.forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            pendingForm = form;
+            opener = event.submitter || form.querySelector('button[type="submit"]');
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('logout-confirm-open');
+            confirmButton.focus();
+        });
+    });
+    modal.querySelectorAll('[data-dismiss-logout]').forEach(function (element) {
+        element.addEventListener('click', closeModal);
+    });
+    confirmButton.addEventListener('click', function () {
+        if (pendingForm) HTMLFormElement.prototype.submit.call(pendingForm);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (!modal.classList.contains('is-open')) return;
+        if (event.key === 'Escape') {
+            closeModal();
+            return;
+        }
+        if (event.key === 'Tab') {
+            var focusable = dialog.querySelectorAll('button:not(:disabled)');
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+})();
+</script>
 </body>
 </html>
