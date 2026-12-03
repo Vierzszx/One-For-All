@@ -41,80 +41,13 @@
         .nav a:not(.active):hover,.nav a:not(.active):focus-visible{color:#4146a3;background:#f0f1fa}
         .nav a:not(.active):active{transform:scale(.97)}
         .nav a:focus-visible{outline:2px solid #777ce0;outline-offset:3px}
-        #theme-toggle{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:#e7e7ea;color:#1b1d38;cursor:pointer;transition:background-color .2s ease,transform .2s ease}
-        #theme-toggle svg{width:24px;height:24px;display:block}
-        #theme-toggle:hover{background:#d9dbe2;transform:scale(1.06)}
-        html[data-theme="dark"] #theme-toggle{background:#34384c;color:#f3f4fb}
-        html[data-theme="dark"] #theme-toggle:hover{background:#444961}
-    </style>
-    <style>
-        html[data-theme="dark"] body,html[data-theme="dark"] .content{background:#262626;color:#f2f2f2}
-        html[data-theme="dark"] .topbar{background:#1f1f1f;box-shadow:0 1px 0 #333}
-        html[data-theme="dark"] .brand,html[data-theme="dark"] .nav a:not(.active),html[data-theme="dark"] .account-copy{color:#ff4f1e}
-        html[data-theme="dark"] .account-copy strong{color:#ff4f1e}
-        html[data-theme="dark"] .account-copy span{color:#858ba0}
-        html[data-theme="dark"] .nav a.active{background:#ff4f1e;color:#1b1d38}
-        html[data-theme="dark"] .nav a:not(.active):hover,html[data-theme="dark"] .nav a:not(.active):focus-visible{background:#3a2924;color:#ff6a3d}
-        html[data-theme="dark"] .avatar,html[data-theme="dark"] .icon-button{background:#3c3f45;color:#ff4f1e}
-        html[data-theme="dark"] .hero{background:linear-gradient(110deg,#76280f,#ff4f1e)}
-        html[data-theme="dark"] .hero p{color:#211b19}
-        html[data-theme="dark"] .stat{background:#3a3a3a;color:#f5f5f5;box-shadow:0 8px 22px #0003}
-        html[data-theme="dark"] .stat-label{color:#d3d3d3}
-        html[data-theme="dark"] .toolbar .add-button{background:#ff4f1e;color:#fff}
-        html[data-theme="dark"] .toolbar .add-button:hover{background:#e84619}
-        html[data-theme="dark"] .activity-poster{box-shadow:0 14px 28px #0005}
-        html[data-theme="dark"] .alert.success{background:#1d3b2b;color:#82e0a5}
-        html[data-theme="dark"] .alert.error{background:#4a2424;color:#ffb0b0}
-        html[data-theme="dark"] .edit-modal-dialog{background:#1f1f1f;color:#f2f2f2}
-        html[data-theme="dark"] .edit-modal-form-area{background:#1f1f1f;color:#f2f2f2}
-        html[data-theme="dark"] .edit-modal-intro,html[data-theme="dark"] .edit-form-grid small,html[data-theme="dark"] .current-qris{color:#929292}
-        html[data-theme="dark"] .edit-form-grid label,html[data-theme="dark"] .edit-payment legend{color:#ff4f1e}
-        html[data-theme="dark"] .edit-form-grid input,html[data-theme="dark"] .edit-form-grid textarea{background:#2b2b2b;color:#f2f2f2}
-        html[data-theme="dark"] .edit-form-grid input::placeholder,html[data-theme="dark"] .edit-form-grid textarea::placeholder{color:#858585}
-        html[data-theme="dark"] .edit-form-grid input[type=file]{background:#242424;border-color:#4a4a4a}
-        html[data-theme="dark"] .edit-payment{border-color:#414141}
-        html[data-theme="dark"] .save-edit-button{background:#ff4f1e;color:#fff}
-        html[data-theme="dark"] .cancel-edit-button{color:#ff6a3d}
-        html[data-theme="dark"] .edit-modal-close{background:#3a3a3a;color:#f2f2f2}
-        html[data-theme="dark"] .edit-errors{background:#4a2424;color:#ffb0b0}
-        html[data-theme="dark"] #theme-toggle{background:#3c3f45;color:#ff4f1e}
-        html[data-theme="dark"] #theme-toggle:hover{background:#50535a}
-        html[data-theme="dark"] .empty{background:#3a3a3a;color:#eee;border-color:#555}
-        html[data-theme="dark"] .empty h2{color:#fff}
-        html[data-theme="dark"] .empty a{background:#ff4f1e;color:#fff}
-        html[data-theme="dark"] .empty a:hover{background:#e84619;box-shadow:0 6px 16px rgba(255,79,30,.3);transform:translateY(-1px)}
-    </style>
-<style>
-body.logout-confirm-open{overflow:hidden}
-.logout-confirm{display:none;position:fixed;inset:0;z-index:5000;place-items:center;padding:20px}
-.logout-confirm.is-open{display:grid}
-.logout-confirm-backdrop{position:absolute;inset:0;background:rgba(13,15,28,.64);backdrop-filter:blur(5px)}
-.logout-confirm-dialog{position:relative;z-index:1;width:min(420px,100%);padding:30px;border-radius:22px;background:#fff;color:#1b1d38;box-shadow:0 24px 72px rgba(0,0,0,.38);text-align:center}
-.logout-confirm-icon{width:58px;height:58px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:#fff0e9;color:#f24e1e}
-.logout-confirm-icon svg{width:28px;height:28px}
-.logout-confirm-dialog h2{margin:0 0 8px;font-size:23px;line-height:1.25;font-weight:800}
-.logout-confirm-dialog p{margin:0;color:#6b7080;line-height:1.55;font-size:15px}
-.logout-confirm-actions{display:flex;justify-content:center;gap:12px;margin-top:24px}
-.logout-confirm-actions button{min-height:44px;padding:0 20px;border:0;border-radius:10px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:transform .16s,background-color .16s,box-shadow .16s}
-.logout-confirm-cancel{background:#eef0f4;color:#1b1d38}
-.logout-confirm-yes{background:#f24e1e;color:#fff}
-.logout-confirm-actions button:hover{transform:translateY(-1px)}
-.logout-confirm-cancel:hover{background:#e3e5eb}
-.logout-confirm-yes:hover{background:#dc4318;box-shadow:0 5px 14px rgba(242,78,30,.28)}
-.logout-confirm-actions button:focus-visible{outline:3px solid #8b90ff;outline-offset:3px}
-html[data-theme="dark"] .logout-confirm-dialog{background:#2b2b2b;color:#f4f4f4}
-html[data-theme="dark"] .logout-confirm-dialog p{color:#c2c2c2}
-html[data-theme="dark"] .logout-confirm-icon{background:#3b2a24;color:#ff5728}
-html[data-theme="dark"] .logout-confirm-cancel{background:#414141;color:#f4f4f4}
-html[data-theme="dark"] .logout-confirm-cancel:hover{background:#505050}
-@media(max-width:480px){.logout-confirm-dialog{padding:26px 20px}.logout-confirm-actions{flex-direction:column-reverse}.logout-confirm-actions button{width:100%}}
 </style>
 </head>
 <body>
     <header class="topbar">
         <a class="brand" href="{{ route('admin.dashboard') }}" aria-label="SatuTitik, Dashboard"><img src="{{ asset('assets/auth/admin-imgVector1.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
         <nav class="nav" aria-label="Navigasi utama"><a href="{{ route('admin.dashboard') }}">Dashboard</a><a class="active" href="{{ route('kegiatan.index') }}" aria-current="page">Kelola Kegiatan</a></nav>
-        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><span class="account-copy"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></span><button class="icon-button" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap"><svg id="theme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h5.5a4 4 0 0 1 4 4v1h-3V7a1 1 0 0 0-1-1H7v12h5.5a1 1 0 0 0 1-1v-1h3v1a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><path d="M12 10.5h5.2l-1.9-1.9 2.1-2.1L23 12l-5.6 5.5-2.1-2.1 1.9-1.9H12v-3Z"/></svg></button></form></div>
+        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><span class="account-copy"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></span><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 17v-2h4v-6h-4V7l-5 5 5 5Zm9-14H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg></button></form></div>
     </header>
     <main>
         <section class="hero">
@@ -279,90 +212,6 @@ html[data-theme="dark"] .logout-confirm-cancel:hover{background:#505050}
             });
         })();
     </script>
-    <script>
-        (function () {
-            var root = document.documentElement;
-            var button = document.getElementById('theme-toggle');
-            var icon = document.getElementById('theme-icon');
-            try { root.setAttribute('data-theme', localStorage.getItem('satutitik-theme') || 'light'); } catch (e) {}
-            function renderTheme() {
-                var dark = root.getAttribute('data-theme') === 'dark';
-                button.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
-                button.title = dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap';
-                icon.innerHTML = dark
-                    ? '<circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-                    : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
-            }
-            renderTheme();
-            button.addEventListener('click', function () {
-                root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-                try { localStorage.setItem('satutitik-theme', root.getAttribute('data-theme')); } catch (e) {}
-                renderTheme();
-            });
-        })();
-    </script>
-<div class="logout-confirm" id="logout-confirm" aria-hidden="true">
-    <div class="logout-confirm-backdrop" data-dismiss-logout></div>
-    <section class="logout-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="logout-confirm-title" aria-describedby="logout-confirm-description" tabindex="-1">
-        <div class="logout-confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg></div>
-        <h2 id="logout-confirm-title">Yakin ingin keluar?</h2>
-        <p id="logout-confirm-description">Kamu akan keluar dari akun SatuTitik.</p>
-        <div class="logout-confirm-actions"><button class="logout-confirm-cancel" type="button" data-dismiss-logout>Batal</button><button class="logout-confirm-yes" id="confirm-logout" type="button">Ya, Keluar</button></div>
-    </section>
-</div>
-<script>
-(function () {
-    var modal = document.getElementById('logout-confirm');
-    if (!modal) return;
-    var dialog = modal.querySelector('.logout-confirm-dialog');
-    var confirmButton = document.getElementById('confirm-logout');
-    var forms = document.querySelectorAll('.logout-form');
-    var pendingForm = null;
-    var opener = null;
-    function closeModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('logout-confirm-open');
-        pendingForm = null;
-        if (opener) opener.focus();
-    }
-    forms.forEach(function (form) {
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            pendingForm = form;
-            opener = event.submitter || form.querySelector('button[type="submit"]');
-            modal.classList.add('is-open');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('logout-confirm-open');
-            confirmButton.focus();
-        });
-    });
-    modal.querySelectorAll('[data-dismiss-logout]').forEach(function (element) {
-        element.addEventListener('click', closeModal);
-    });
-    confirmButton.addEventListener('click', function () {
-        if (pendingForm) HTMLFormElement.prototype.submit.call(pendingForm);
-    });
-    document.addEventListener('keydown', function (event) {
-        if (!modal.classList.contains('is-open')) return;
-        if (event.key === 'Escape') {
-            closeModal();
-            return;
-        }
-        if (event.key === 'Tab') {
-            var focusable = dialog.querySelectorAll('button:not(:disabled)');
-            var first = focusable[0];
-            var last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
-            }
-        }
-    });
-})();
-</script>
+    
 </body>
 </html>

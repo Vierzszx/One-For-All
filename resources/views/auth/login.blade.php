@@ -68,16 +68,6 @@
                         <img class="welcome__icon for-{{ $name }}" src="{{ $img($a['welcome_icon']) }}" alt="">
                     @endforeach
                 </h1>
-
-                <button class="theme-toggle" type="button" aria-label="Ganti ke mode gelap" aria-pressed="false">
-                    <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/>
-                        <path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/>
-                    </svg>
-                    <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                    </svg>
-                </button>
             </div>
 
             <form class="login-form" method="POST" action="{{ url('/login') }}" novalidate>

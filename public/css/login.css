@@ -189,19 +189,12 @@ body { overflow-x: hidden; }
 .welcome__icon { display: block; width: var(--welcome-icon); height: var(--welcome-icon-h); max-width: none; }
 
 /* Tombol ganti mode */
-.theme-toggle {
   flex: none; display: grid; place-items: center;
   width: 50px; height: 50px; margin-right: 12px; padding: 0;
   border: 0; border-radius: 50%;
   background: var(--toggle-bg); color: var(--toggle-ink); cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
 }
-.theme-toggle:hover { transform: scale(1.06); }
-.theme-toggle:active { transform: scale(0.96); }
-.theme-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
-.theme-toggle svg { width: 30px; height: 30px; }
-:root[data-theme="light"] .theme-toggle__sun,
-:root[data-theme="dark"] .theme-toggle__moon { display: none; }
 
 .login-form { position: relative; display: flex; flex-direction: column; margin: 0; }
 
@@ -289,7 +282,6 @@ body { overflow-x: hidden; }
   .login-panel { flex: 1; height: auto; min-height: 560px; padding: 48px 24px 32px; }
   .decorations { opacity: 0.85; }
   .terms { position: static; margin-top: 40px; padding: 0; }
-  .theme-toggle { margin-right: 0; }
   .form-content { left: 0; width: min(clamp(340px, calc(548 * var(--u)), 620px), 100%); }
 }
 
