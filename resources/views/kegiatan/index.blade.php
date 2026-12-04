@@ -28,6 +28,14 @@
                 </a>
             </p>
 
+            <p>
+                <a href="{{ route('kegiatan.log-akses', [
+                    'id' => $kegiatan->id_kegiatan,
+                ]) }}">
+                    Lihat Riwayat Akses Pendaftaran
+                </a>
+            </p>
+
             @if ($kegiatan->status_publikasi === 'Draft')
                 <form
                     method="POST"
