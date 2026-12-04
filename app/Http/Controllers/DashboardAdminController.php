@@ -37,7 +37,7 @@ class DashboardAdminController extends Controller
         )
             ->orderByDesc('updated_at')
             ->orderByDesc('id_kegiatan')
-            ->limit(5)
+            ->limit(6)
             ->get();
 
         return view('admin.dashboard', [
