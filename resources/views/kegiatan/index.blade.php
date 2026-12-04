@@ -205,17 +205,38 @@
             });
             modal.querySelectorAll('[data-close-edit]').forEach(button => button.addEventListener('click', closeModal));
             document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+            function showErrors(messages) {
+                errorsBox.replaceChildren();
+                const title = document.createElement('strong');
+                title.textContent = messages.length > 1 ? 'Periksa kembali isian berikut:' : 'Perubahan belum tersimpan:';
+                const list = document.createElement('ul');
+                messages.forEach(function (message) { const item = document.createElement('li'); item.textContent = message; list.appendChild(item); });
+                errorsBox.append(title, list);
+                errorsBox.hidden = false;
+                // Kotak pesan ada di atas area form yang bisa di-scroll; pastikan terlihat.
+                errorsBox.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+            }
             form.addEventListener('submit', async function (event) {
                 event.preventDefault(); if (!form.reportValidity()) return; errorsBox.hidden = true; saveButton.disabled = true; saveButton.textContent = 'Menyimpan...';
+                let berhasil = false;
                 try {
                     const response = await fetch(form.action, {method: 'POST', body: new FormData(form), headers: {'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'}});
-                    if (response.redirected || response.ok) { window.location.reload(); return; }
-                    const result = await response.json();
-                    const messages = Object.values(result.errors || {}).flat().filter(Boolean);
-                    if (messages.length === 0) messages.push(result.message || `Penyimpanan gagal (HTTP ${response.status}).`);
-                    errorsBox.innerHTML = '<strong>Periksa kembali isian berikut:</strong><ul>' + messages.map(message => '<li>' + message + '</li>').join('') + '</ul>'; errorsBox.hidden = false;
-                } catch (error) { errorsBox.textContent = 'Perubahan belum berhasil disimpan. Periksa koneksi lalu coba lagi.'; errorsBox.hidden = false; }
-                finally { saveButton.disabled = false; saveButton.textContent = 'Simpan Perubahan'; }
+                    const result = await response.json().catch(function () { return null; });
+                    if (response.ok && result && result.redirect) {
+                        // Pesan sukses sudah di-flash oleh server; cukup buka halaman daftar sekali.
+                        berhasil = true;
+                        window.location.assign(result.redirect);
+                        return;
+                    }
+                    let messages = Object.values((result && result.errors) || {}).flat().filter(Boolean);
+                    if (messages.length === 0) {
+                        if (response.status === 419) messages.push('Sesi Anda sudah berakhir. Muat ulang halaman lalu coba lagi.');
+                        else if (response.status === 413) messages.push('Ukuran file terlalu besar. Maksimal 2 MB per gambar.');
+                        else messages.push((result && result.message) || `Penyimpanan gagal (HTTP ${response.status}).`);
+                    }
+                    showErrors(messages);
+                } catch (error) { showErrors(['Perubahan belum berhasil disimpan. Periksa koneksi lalu coba lagi.']); }
+                finally { if (!berhasil) { saveButton.disabled = false; saveButton.textContent = 'Simpan Perubahan'; } }
             });
         })();
     </script>
