@@ -1,0 +1,201 @@
+/*
+ * Ukuran komponen (hanya ukuran, bukan warna/gaya) sesuai panduan foto:
+ * Responsive Button Size Guide, Input Sizes, Login Form Size, Button Size.
+ * Dipakai di: Dashboard, Kelola Kegiatan, Tambah Kegiatan.
+ *
+ * File ini harus dimuat PALING AKHIR (setelah <style> bawaan tiap halaman),
+ * supaya ukuran di sini yang dipakai.
+ */
+
+:root {
+  /* Tombol teks — Laptop */
+  --btn-h: 48px;
+  --btn-font: 16px;
+  --btn-pad-x: 24px;
+  --btn-icon: 20px;       /* ikon di dalam tombol teks */
+  --btn-gap: 8px;         /* jarak ikon -> teks */
+  /* Tombol ikon bulat/kotak — Laptop */
+  --icon-btn: 56px;
+  --icon-btn-icon: 24px;
+  /* Form */
+  --field-h: 56px;
+  --field-pad-x: 16px;
+  --field-font: 16px;
+  --label-font: 14px;
+  --label-gap: 8px;
+  --field-gap: 24px;
+  --hint-font: 12px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --btn-h: 44px; --btn-font: 15px; --btn-pad-x: 24px; --btn-icon: 20px;
+    --icon-btn: 52px; --icon-btn-icon: 22px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  :root {
+    --btn-h: 48px; --btn-font: 14px; --btn-pad-x: 20px; --btn-icon: 18px;
+    --icon-btn: 48px; --icon-btn-icon: 20px;
+  }
+}
+
+/* ============ TOMBOL IKON (Keluar) — semua halaman ============ */
+.icon-button {
+  width: var(--icon-btn);
+  height: var(--icon-btn);
+}
+.icon-button svg {
+  width: var(--icon-btn-icon);
+  height: var(--icon-btn-icon);
+}
+@media (max-width: 500px) {
+  .icon-button { width: var(--icon-btn); height: var(--icon-btn); }
+  .icon-button svg { width: var(--icon-btn-icon); height: var(--icon-btn-icon); }
+}
+
+/* Tombol tutup (×) di modal edit: ikon sedang 44px */
+.edit-modal-close { width: 44px; height: 44px; }
+
+/* ============ MENU NAVIGASI (Dashboard / Kelola Kegiatan) ============ */
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  font-size: var(--btn-font);
+}
+@media (max-width: 800px) {
+  .nav a { padding: 0 var(--btn-pad-x); }
+}
+@media (max-width: 500px) {
+  .nav a { padding: 0 var(--btn-pad-x); font-size: var(--btn-font); }
+}
+
+/* ============ TOMBOL TEKS ============ */
+/* Tambah kegiatan (di halaman Kelola Kegiatan) */
+.add-button {
+  height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  gap: var(--btn-gap);
+  font-size: var(--btn-font);
+}
+.add-button svg { width: var(--btn-icon); height: var(--btn-icon); }
+
+/* Terbitkan / Nonaktifkan */
+.action-button,
+.activity-action .action-button {
+  height: var(--btn-h);
+  min-height: 0;
+  padding: 0 var(--btn-pad-x);
+  font-size: var(--btn-font);
+}
+
+/* Edit (di kartu kegiatan) */
+.edit-link,
+.activity-footer .edit-link,
+.card-body .edit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  font-size: var(--btn-font);
+}
+
+/* Simpan / Kembali di modal edit */
+.save-edit-button,
+.cancel-edit-button {
+  height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  font-size: var(--btn-font);
+}
+
+/* Simpan Kegiatan & Kembali ke Daftar (halaman Tambah Kegiatan) */
+.submit-button,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  font-size: var(--btn-font);
+}
+
+/* ============ FORM — Tambah Kegiatan ============ */
+.form-grid { row-gap: var(--field-gap); }
+
+.field { gap: var(--label-gap); }
+.field label,
+.field-label { font-size: var(--label-font); }
+
+.field input,
+.field textarea { font-size: var(--field-font); }
+.field input { height: var(--field-h); padding: 0 var(--field-pad-x); }
+.field textarea { padding: var(--field-pad-x); min-height: 120px; }
+.field input[type=file] { height: auto; min-height: var(--field-h); padding: 12px var(--field-pad-x); }
+.field small,
+.hint { font-size: var(--hint-font); }
+
+/* ============ FORM — Modal Edit Kegiatan ============ */
+.edit-form-grid { row-gap: var(--field-gap); }
+
+.edit-form-grid label { gap: var(--label-gap); font-size: var(--label-font); }
+.edit-form-grid input,
+.edit-form-grid textarea { font-size: var(--field-font); }
+.edit-form-grid input { height: var(--field-h); padding: 0 var(--field-pad-x); }
+.edit-form-grid textarea { padding: var(--field-pad-x); min-height: 120px; }
+.edit-form-grid input[type=file] { height: auto; min-height: var(--field-h); padding: 12px var(--field-pad-x); }
+.edit-form-grid small { font-size: var(--hint-font); }
+
+/* ============ PENYESUAIAN TAMBAHAN ============ */
+
+/* Tombol tema (#theme-toggle) memakai selector ID, jadi harus disebut eksplisit
+   supaya ikut ukuran tombol ikon (56 / 52 / 48) dan ikon (24 / 22 / 20). */
+#theme-toggle,
+.icon-button {
+  width: var(--icon-btn);
+  height: var(--icon-btn);
+}
+#theme-toggle svg,
+.icon-button svg {
+  width: var(--icon-btn-icon);
+  height: var(--icon-btn-icon);
+}
+@media (max-width: 500px) {
+  #theme-toggle { width: var(--icon-btn); height: var(--icon-btn); }
+  #theme-toggle svg { width: var(--icon-btn-icon); height: var(--icon-btn-icon); }
+}
+
+/* Avatar (hiasan) disamakan dengan tombol ikon supaya sejajar */
+.avatar { width: var(--icon-btn); height: var(--icon-btn); }
+.avatar svg { width: var(--icon-btn-icon); height: var(--icon-btn-icon); }
+
+/* Tombol "Tambah Kegiatan" di keadaan kosong (Dashboard & Kelola Kegiatan) */
+.empty a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  font-size: var(--btn-font);
+}
+
+/* Jarak antar field di blok pembayaran (Tambah Kegiatan) */
+.payment-grid { row-gap: var(--field-gap); }
+
+/* Topbar: tombol & field lebih besar, beri ruang di layar sedang */
+@media (max-width: 1024px) {
+  .topbar { gap: 24px; }
+  .account .avatar { display: none; }
+}
+
+/* Modal edit di HP: field 16px + padding 16px tidak muat 2 kolom */
+@media (max-width: 700px) {
+  .edit-form-grid,
+  .edit-payment .edit-form-grid { grid-template-columns: 1fr; }
+}
