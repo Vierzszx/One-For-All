@@ -11,22 +11,30 @@ class KatalogController extends Controller
     {
         $data = $request->validate([
             'cari' => ['nullable', 'string', 'max:100'],
+            'kategori' => ['nullable', 'string', 'max:255'],
         ], [
             'cari.string' => 'Kata pencarian harus berupa teks.',
             'cari.max' => 'Kata pencarian maksimal 100 karakter.',
         ]);
 
         $cari = trim($data['cari'] ?? '');
+        $kategori = trim($data['kategori'] ?? '');
 
-        // Siapkan pencarian hanya untuk kegiatan yang sudah terbit.
         $query = Kegiatan::where('status_publikasi', 'Terbit');
 
-        // Tambahkan syarat judul jika kata pencarian diisi.
         if ($cari !== '') {
             $query->where('judul', 'like', '%' . $cari . '%');
         }
 
-        // Jalankan query setelah semua syarat disiapkan.
+        if ($kategori !== '') {
+            $query->where('kategori', $kategori);
+        }
+
+        $daftarKategori = Kegiatan::where('status_publikasi', 'Terbit')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
         $daftarKegiatan = $query
             ->orderByDesc('created_at')
             ->get();
@@ -34,6 +42,8 @@ class KatalogController extends Controller
         return view('katalog.index', [
             'daftarKegiatan' => $daftarKegiatan,
             'cari' => $cari,
+            'kategori' => $kategori,
+            'daftarKategori' => $daftarKategori,
         ]);
     }
 

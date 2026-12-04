@@ -9,6 +9,18 @@
 <body>
     <h1>Katalog Kegiatan FILKOM</h1>
 
+    <label for="kategori">Kategori</label>
+
+    <select id="kategori" name="kategori">
+        <option value="">Semua kategori</option>
+    
+        @foreach ($daftarKategori as $namaKategori)
+            <option value="{{ $namaKategori }}" @selected($kategori === $namaKategori)>
+                {{ $namaKategori }}
+            </option>
+        @endforeach
+    </select>
+
     <form method="GET" action="{{ route('katalog.index') }}">
         <label for="cari">Cari judul kegiatan</label>
 
@@ -56,7 +68,7 @@
             >
         </article>
     @empty
-        @if ($cari !== '')
+        @if ($cari !== '' || $kategori !== '')
             <p>Tidak ada kegiatan yang sesuai dengan pencarianmu.</p>
         @else
             <p>Belum ada kegiatan yang diterbitkan.</p>
