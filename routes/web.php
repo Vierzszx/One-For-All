@@ -72,3 +72,4 @@ Route::get('/admin/kegiatan/{id}/log-akses', [PendaftaranController::class, 'riw
     ->middleware(['auth', PastikanAdminLembaga::class])
     ->whereNumber('id')
     ->name('kegiatan.log-akses');
+
