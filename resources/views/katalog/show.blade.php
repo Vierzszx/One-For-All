@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $kegiatan->judul }} | SatuTitik</title>
+    <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}</style>
 </head>
 <body>
     <h1>{{ $kegiatan->judul }}</h1>
@@ -52,6 +53,18 @@
             >
         </div>
     @endif
+
+    @if (session('gagal'))
+        <p role="alert">{{ session('gagal') }}</p>
+    @endif
+
+    <p>
+        <a href="{{ route('pendaftaran.buka', [
+            'id' => $kegiatan->id_kegiatan,
+        ]) }}">
+            Daftar Kegiatan
+        </a>
+    </p>
 
     <p>
         <a href="{{ route('katalog.index') }}">

@@ -188,8 +188,6 @@ body { overflow-x: hidden; }
 }
 .welcome__icon { display: block; width: var(--welcome-icon); height: var(--welcome-icon-h); max-width: none; }
 
-.login-form { position: relative; display: flex; flex-direction: column; margin: 0; }
-
 .field-label {
   margin: 0 0 var(--label-gap); color: var(--label);
   font-size: var(--label-font); font-weight: 700; line-height: 1.2; text-transform: uppercase;

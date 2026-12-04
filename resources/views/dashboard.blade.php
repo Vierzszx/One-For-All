@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Dashboard | Satu Titik</title>
+    <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}</style>
 </head>
 <body>
     @if (auth()->user()->peran === 'Mahasiswa')

@@ -197,6 +197,15 @@ class KegiatanController extends Controller
                 'max:2048',
             ],
         ], [
+            // Pesan umum per aturan (bahasa Indonesia, karena APP_LOCALE=en dan tidak ada folder lang/).
+            'required' => ':attribute wajib diisi.',
+            'string' => ':attribute harus berupa teks.',
+            'max.string' => ':attribute maksimal :max karakter.',
+            'date' => ':attribute harus berupa tanggal dan waktu yang valid.',
+            'url' => ':attribute harus berupa tautan http:// atau https:// yang valid.',
+            'integer' => ':attribute harus berupa bilangan bulat.',
+            'uploaded' => ':attribute gagal diunggah. Pastikan ukuran file tidak melebihi 2 MB.',
+
             'batas_pendaftaran.before_or_equal' => 'Batas pendaftaran tidak boleh melewati waktu pelaksanaan.',
 
             'biaya_pendaftaran.integer' => 'Biaya pendaftaran harus berupa bilangan bulat.',
@@ -212,6 +221,18 @@ class KegiatanController extends Controller
             'qris.image' => 'QRIS harus berupa gambar.',
             'qris.mimes' => 'QRIS harus berformat JPG, JPEG, atau PNG.',
             'qris.max' => 'Ukuran gambar QRIS maksimal 2 MB.',
+        ], [
+            'judul' => 'Judul kegiatan',
+            'kategori' => 'Kategori',
+            'deskripsi' => 'Deskripsi',
+            'tanggal_pelaksanaan' => 'Tanggal pelaksanaan',
+            'lokasi' => 'Lokasi',
+            'batas_pendaftaran' => 'Batas pendaftaran',
+            'tautan_pendaftaran' => 'Tautan pendaftaran',
+            'poster' => 'Poster',
+            'biaya_pendaftaran' => 'Biaya pendaftaran',
+            'nomor_rekening' => 'Nomor rekening',
+            'qris' => 'Gambar QRIS',
         ]);
 
         // menyimpan jalur gambar lama sebelum ada perubahan
@@ -279,9 +300,27 @@ class KegiatanController extends Controller
             Storage::disk('public')->delete($qrisLama);
         }
 
+        $pesan = 'Kegiatan berhasil diperbarui.';
+
+        // Permintaan dari modal edit (fetch + Accept: application/json).
+        // Jangan mengembalikan redirect: fetch akan mengikutinya, halaman daftar
+        // dirender di balik layar, dan flash 'sukses' habis terbaca di sana
+        // sebelum browser sempat memuat halaman yang dilihat admin.
+        if ($request->expectsJson()) {
+            // Flash tetap tersimpan untuk satu request berikutnya,
+            // yaitu saat JS membuka halaman daftar.
+            $request->session()->flash('sukses', $pesan);
+
+            return response()->json([
+                'message' => $pesan,
+                'redirect' => route('kegiatan.index'),
+            ]);
+        }
+
+        // Form biasa (halaman edit mandiri) tetap memakai redirect.
         return redirect()
             ->route('kegiatan.index')
-            ->with('sukses', 'Kegiatan berhasil diperbarui');
+            ->with('sukses', $pesan);
     }
 
     public function terbitkan(Request $request, $id)
@@ -326,4 +365,3 @@ class KegiatanController extends Controller
             ->with('sukses', 'Kegiatan berhasil dinonaktifkan.');
     }
 }
-
