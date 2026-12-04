@@ -95,6 +95,7 @@
                                 @endif
                                 <p class="activity-category">◉ <strong>Kategori</strong> • {{ $kegiatan->kategori }}</p>
                                 <h2 class="activity-title">{{ $kegiatan->judul }}</h2>
+                                   <a class="edit-link" href="{{ route('kegiatan.log-akses', ['id' => $kegiatan->id_kegiatan]) }}"> Lihat Riwayat Akses Pendaftaran </a>
                                 <p class="activity-meta">{{ \Illuminate\Support\Carbon::parse($kegiatan->tanggal_pelaksanaan)->translatedFormat('d F Y') }}</p>
                                 <p class="activity-meta">{{ $kegiatan->lokasi }}</p>
                                 <p class="activity-description">{{ \Illuminate\Support\Str::limit(strip_tags($kegiatan->deskripsi), 130) }}</p>

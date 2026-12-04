@@ -67,3 +67,8 @@ Route::patch('/admin/kegiatan/{id}/nonaktifkan', [KegiatanController::class, 'no
     ->middleware(['auth', PastikanAdminLembaga::class])
     ->whereNumber('id')
     ->name('kegiatan.nonaktifkan');
+
+Route::get('/admin/kegiatan/{id}/log-akses', [PendaftaranController::class, 'riwayat'])
+    ->middleware(['auth', PastikanAdminLembaga::class])
+    ->whereNumber('id')
+    ->name('kegiatan.log-akses');
