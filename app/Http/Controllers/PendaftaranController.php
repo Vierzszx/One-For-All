@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Kegiatan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facedes\DB;
+use Illuminate\Support\Facades\DB;
 
 class PendaftaranController extends Controller
 {
@@ -32,7 +32,7 @@ class PendaftaranController extends Controller
                 ->with('gagal', 'Pendaftaran kegiatan sudah ditutup.');
         }
 
-        DB:table('log_akses_pendaftaran')->insert([
+        DB::table('log_akses_pendaftaran')->insert([
             'id_pengguna' => $request->user()->id_pengguna,
             'id_kegiatan' => $kegiatan->id_kegiatan,
             'waktu_akses' => now(),
@@ -47,7 +47,7 @@ class PendaftaranController extends Controller
         $kegiatan = Kegiatan::where('id_kegiatan', $id)
             ->where('id_lembaga', $request->user()->id_lembaga)
             ->firstOrFail();
-    
+
         $daftarLog = DB::table('log_akses_pendaftaran as log')
             ->join('pengguna', 'log.id_pengguna', '=', 'pengguna.id_pengguna')
             ->where('log.id_kegiatan', $kegiatan->id_kegiatan)
@@ -60,7 +60,7 @@ class PendaftaranController extends Controller
             ->orderByDesc('log.waktu_akses')
             ->orderByDesc('log.id_log')
             ->paginate(20);
-    
+
         return view('kegiatan.log-akses', [
             'kegiatan' => $kegiatan,
             'daftarLog' => $daftarLog,
