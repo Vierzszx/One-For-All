@@ -20,10 +20,8 @@ class KatalogController extends Controller
         $cari = trim($data['cari'] ?? '');
         $kategori = trim($data['kategori'] ?? '');
 
-        // Siapkan pencarian hanya untuk kegiatan yang sudah terbit.
         $query = Kegiatan::where('status_publikasi', 'Terbit');
 
-        // Tambahkan syarat judul jika kata pencarian diisi.
         if ($cari !== '') {
             $query->where('judul', 'like', '%' . $cari . '%');
         }
@@ -32,7 +30,11 @@ class KatalogController extends Controller
             $query->where('kategori', $kategori);
         }
 
-        // Jalankan query setelah semua syarat disiapkan.
+        $daftarKategori = Kegiatan::where('status_publikasi', 'Terbit')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
         $daftarKegiatan = $query
             ->orderByDesc('created_at')
             ->get();
@@ -40,6 +42,8 @@ class KatalogController extends Controller
         return view('katalog.index', [
             'daftarKegiatan' => $daftarKegiatan,
             'cari' => $cari,
+            'kategori' => $kategori,
+            'daftarKategori' => $daftarKategori,
         ]);
     }
 
