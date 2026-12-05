@@ -57,9 +57,15 @@ Route::patch('/admin/kegiatan/{id}/terbitkan', [KegiatanController::class, 'terb
 Route::get('/katalog', [KatalogController::class, 'index'])
     ->name('katalog.index');
 
-Route::get('/katalog/{id}', [KatalogController::class, 'show'])
+Route::post('/katalog/{id}/favorit', [KatalogController::class, 'simpanFavorit'])
+    ->middleware('auth')
     ->whereNumber('id')
-    ->name('katalog.show');
+    ->name('katalog.favorit.simpan');
+
+Route::delete('/katalog/{id}/favorit', [KatalogController::class, 'hapusFavorit'])
+    ->middleware('auth')
+    ->whereNumber('id')
+    ->name('katalog.favorit.hapus');
 
 Route::get('/katalog/{id}/daftar', [PendaftaranController::class, 'buka'])
     ->middleware('auth')

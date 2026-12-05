@@ -49,6 +49,12 @@
     </style>
     <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}    
     </style>
+    <style>
+        .activity-history-link{display:block;width:100%;margin:4px 0 12px;padding:10px 14px;border-radius:9px;background:rgba(65,70,163,.42);color:#fff;font-size:12px;font-weight:700;line-height:1.3;text-decoration:none;transition:background-color .18s ease,transform .18s ease}
+        .activity-history-link:hover{background:#4146a3;transform:translateY(-1px)}
+        .activity-history-link:focus-visible{outline:3px solid #9297ef;outline-offset:2px}
+        @media(prefers-reduced-motion:reduce){.activity-history-link{transition:none}}
+    </style>
 </head>
 <body>
     <header class="topbar">
@@ -103,13 +109,13 @@
                                 @endif
                                 <p class="activity-category">◉ <strong>Kategori</strong> • {{ $kegiatan->kategori }}</p>
                                 <h2 class="activity-title">{{ $kegiatan->judul }}</h2>
-                                <a class="edit-link"
-                                   href="{{ route('kegiatan.log-akses', ['id' => $kegiatan->id_kegiatan]) }}">
-                                    Riwayat Akses Pendaftaran
-                                </a>
                                 <p class="activity-meta">{{ \Illuminate\Support\Carbon::parse($kegiatan->tanggal_pelaksanaan)->translatedFormat('d F Y') }}</p>
                                 <p class="activity-meta">{{ $kegiatan->lokasi }}</p>
                                 <p class="activity-description">{{ \Illuminate\Support\Str::limit(strip_tags($kegiatan->deskripsi), 130) }}</p>
+                                <a class="activity-history-link"
+                                   href="{{ route('kegiatan.log-akses', ['id' => $kegiatan->id_kegiatan]) }}">
+                                    Riwayat Akses Pendaftaran
+                                </a>
                                 <div class="activity-footer">
                                     <div class="fee">
                                         <span>Biaya Registrasi</span>

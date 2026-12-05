@@ -108,6 +108,20 @@
             .topbar .account-copy strong { max-width: 100px; font-size: 11px; }
         }
     </style>
+    <style>
+        .back-content .card-bottom{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding-top:12px}
+        .back-content .card-bottom>div:first-child{min-width:0}
+        .back-content .fee-value{font-size:16px;line-height:1.25;white-space:nowrap}
+        .card-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%}
+        .card-actions .favorite-form{flex:0 0 auto}
+        .card-actions .favorite-button,.card-actions .detail-button{min-height:42px;padding:0 15px}
+        .card-actions .detail-button{flex:1;justify-content:center}
+        .dashboard-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;background:#f0f1fa;color:#4146a3;font-size:14px;font-weight:700;white-space:nowrap;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+        .dashboard-link:hover{background:#4146a3;color:#fff}
+        .dashboard-link:active{transform:scale(.97)}
+        .dashboard-link:focus-visible{outline:2px solid #777ce0;outline-offset:3px}
+        @media(max-width:380px){.card-actions{gap:7px}.card-actions .favorite-button,.card-actions .detail-button{padding:0 10px;font-size:12px}}
+    </style>
     <link rel="stylesheet" href="{{ asset('css/ukuran.css') }}">
     <style>
         /* Panah dropdown diberi jarak yang konsisten dari tepi kanan. */
@@ -149,6 +163,15 @@
             background: #dc4014;
             box-shadow: 0 5px 12px rgba(220,64,20,.28);
             transform: translateY(-1px);
+        }
+        #event-modal .primary-button.is-closed,
+        #event-modal .primary-button.is-closed:hover,
+        #event-modal .primary-button.is-closed:active {
+            background: #bfc2ca;
+            color: #fff;
+            box-shadow: none;
+            transform: none;
+            cursor: not-allowed;
         }
         #event-modal .modal-back {
             background: #fff0e9;
@@ -243,11 +266,17 @@
         .custom-select-option[aria-selected="true"]:focus-visible { background: #fff0e9; color: #d94316; }
         @media(max-width:720px) { .custom-select-trigger { height: 48px; } }
     </style>
+    <style>
+        .favorite-form{margin:0}.favorite-button{border:1px solid #4146a3;border-radius:9px;background:#fff;color:#4146a3;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.favorite-button.is-saved{background:#eef0ff}.favorite-button:hover{background:#4146a3;color:#fff}.catalog-flash{max-width:1500px;margin:18px auto 0;padding:12px 18px;border-radius:12px;background:#eaf7ee;color:#176b31;font-weight:600}.modal-actions [hidden]{display:none}
+    </style>
+    <link rel="stylesheet" href="{{ asset('css/user-header.css') }}">
+    <style>.modal-backdrop{z-index:200}</style>
 </head>
 <body>
     @php
         $mahasiswa = auth()->user();
-        $modalData = $daftarKegiatan->map(function ($kegiatan) {
+        $favoritIds = $favoritIds ?? [];
+        $modalData = $daftarKegiatan->map(function ($kegiatan) use ($favoritIds) {
             $deadline = $kegiatan->batas_pendaftaran
                 ? \Illuminate\Support\Carbon::parse($kegiatan->batas_pendaftaran)
                 : null;
@@ -271,24 +300,14 @@
                 'location' => $kegiatan->lokasi,
                 'org' => $kegiatan->nama_lembaga,
                 'open' => $deadline && now()->lte($deadline),
+                'favorited' => in_array((int) $kegiatan->id_kegiatan, $favoritIds, true),
+                'favoriteAdd' => route('katalog.favorit.simpan', ['id' => $kegiatan->id_kegiatan]),
+                'favoriteRemove' => route('katalog.favorit.hapus', ['id' => $kegiatan->id_kegiatan]),
                 'register' => route('pendaftaran.buka', ['id' => $kegiatan->id_kegiatan]),
             ];
         })->values();
     @endphp
-    <header class="topbar">
-        <a class="brand" href="{{ route('katalog.index') }}" aria-label="SatuTitik, beranda"><img src="{{ asset('assets/auth/student-imgVector5.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
-        
-        <div class="account">
-            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span>
-            <span class="account-copy"><strong>{{ $mahasiswa->nama_lengkap ?? 'Mahasiswa FILKOM' }}</strong><span>{{ $mahasiswa->nim ?? 'Temukan kegiatanmu' }}</span></span>
-            @auth
-                @if (auth()->user()->peran === 'Mahasiswa')
-                    <a href="{{ route('dashboard') }}">Dashboard Saya</a>
-                @endif
-            @endauth
-            @auth<form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form>@endauth
-        </div>
-    </header>
+    @include('partials.user-header', ['headerLinkLabel' => 'Dashboard', 'headerLinkUrl' => route('dashboard'), 'headerLinkTone' => 'user-header-link--blue'])
     <main>
         <section class="hero"><div class="hero-inner">
             <h1>Halo, Mahasiswa FILKOM!</h1>
@@ -363,6 +382,7 @@
             </form>
             @error('cari')<p role="alert">{{ $message }}</p>@enderror
         </div></section>
+        @if (session('sukses'))<p class="catalog-flash" role="status">{{ session('sukses') }}</p>@endif
         <section class="content" aria-label="Daftar kegiatan">
             <div class="results-head"><h2>Kegiatan untukmu</h2><span class="result-count" id="result-count"></span></div>
             <div class="cards" id="cards">
@@ -411,17 +431,27 @@
                                                     Rp {{ number_format($kegiatan->biaya_pendaftaran, 0, ',', '.') }}
                                                 @endif
                                             </strong></div>
-                                        <button class="detail-button" type="button" data-open-modal data-id="{{ $kegiatan->id_kegiatan }}">Lihat Detail <span aria-hidden="true">→</span></button>
+                                        <div class="card-actions">
+                                            @if (auth()->check() && auth()->user()->peran === 'Mahasiswa')
+                                                @php($isFavorit = in_array((int) $kegiatan->id_kegiatan, $favoritIds ?? [], true))
+                                                <form class="favorite-form" method="POST" action="{{ $isFavorit ? route('katalog.favorit.hapus', ['id' => $kegiatan->id_kegiatan]) : route('katalog.favorit.simpan', ['id' => $kegiatan->id_kegiatan]) }}">
+                                                    @csrf
+                                                    @if ($isFavorit) @method('DELETE') @endif
+                                                    <button class="favorite-button {{ $isFavorit ? 'is-saved' : '' }}" type="submit">{{ $isFavorit ? 'Hapus' : 'Favorit' }}</button>
+                                                </form>
+                                            @endif
+                                            <button class="detail-button" type="button" data-open-modal data-id="{{ $kegiatan->id_kegiatan }}">Lihat Detail <span aria-hidden="true">→</span></button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </article>
                 @empty
-                    <div class="empty"><h2>Belum ada kegiatan</h2><p>Kegiatan yang sudah diterbitkan akan tampil di sini.</p></div>
+                    <div class="empty"><h2>Tidak ada kegiatan yang sesuai dengan filter.</h2><p>Coba ubah kata pencarian atau pilihan filter.</p></div>
                 @endforelse
             </div>
-            <p class="empty" id="no-filter-results" hidden>Tidak ada kegiatan yang cocok dengan filter pilihanmu.</p>
+            <p class="empty" id="no-filter-results" hidden>Tidak ada kegiatan yang sesuai dengan filter.</p>
         </section>
     </main>
     <div class="modal-backdrop" id="event-modal" aria-hidden="true">
@@ -435,7 +465,17 @@
                 <h3 class="section-title"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 10v7m0-10h.01" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>Deskripsi &amp; Informasi Kegiatan</h3>
                 <div class="description" id="modal-description"></div>
                 <p class="modal-empty" id="modal-extra"></p>
-                <div class="modal-actions"><a class="primary-button" id="modal-register" href="#">Daftar Sekarang</a><button class="back-link modal-back" type="button">Kembali ke Daftar Kegiatan</button></div>
+                <div class="modal-actions">
+                    @if (auth()->check() && auth()->user()->peran === 'Mahasiswa')
+                        <form method="POST" id="modal-favorite-form" action="#">
+                            @csrf
+                            <input type="hidden" name="_method" id="modal-favorite-method" value="">
+                            <button class="favorite-button" id="modal-favorite-button" type="submit">Favorit</button>
+                        </form>
+                    @endif
+                    <a class="primary-button" id="modal-register" href="#">Daftar Sekarang</a>
+                    <button class="back-link modal-back" type="button">Kembali ke Daftar Kegiatan</button>
+                </div>
             </div>
         </section>
     </div>
@@ -446,6 +486,10 @@
 
     <script>
         const modal = document.getElementById('event-modal');
+        const registerButton = document.getElementById('modal-register');
+        registerButton.addEventListener('click', event => {
+            if (registerButton.getAttribute('aria-disabled') === 'true') event.preventDefault();
+        });
         const posterLightbox = document.getElementById('poster-lightbox');
         const posterLightboxImage = document.getElementById('poster-lightbox-image');
         let posterOpener = null;
@@ -462,7 +506,18 @@
             document.getElementById('modal-deadline').textContent = data.deadline;
             document.getElementById('modal-description').textContent = data.description || 'Informasi kegiatan belum tersedia.';
             document.getElementById('modal-extra').textContent = [data.org, data.location].filter(Boolean).join(' • ');
-            document.getElementById('modal-register').href = data.register;
+            registerButton.href = data.open ? data.register : '#';
+            registerButton.hidden = false;
+            registerButton.classList.toggle('is-closed', !data.open);
+            registerButton.setAttribute('aria-disabled', String(!data.open));
+            registerButton.tabIndex = data.open ? 0 : -1;
+            registerButton.textContent = data.open ? 'Daftar Sekarang' : 'Pendaftaran Ditutup';
+            const favoriteForm = document.getElementById('modal-favorite-form');
+            if (favoriteForm) {
+                favoriteForm.action = data.favorited ? data.favoriteRemove : data.favoriteAdd;
+                document.getElementById('modal-favorite-method').value = data.favorited ? 'DELETE' : '';
+                document.getElementById('modal-favorite-button').textContent = data.favorited ? 'Hapus' : 'Favorit';
+            }
             const remain = document.getElementById('modal-remaining');
             if (data.open && data.deadline !== 'Belum ditentukan') {
                 const deadline = new Date(data.deadlineIso + 'T00:00:00');
@@ -589,7 +644,7 @@
                 card.hidden = !matches; if(matches) visible++;
             });
             document.getElementById('result-count').textContent = visible + ' kegiatan';
-            document.getElementById('no-filter-results').hidden = visible !== 0 || cards.length === 0;
+            document.getElementById('no-filter-results').hidden = visible !== 0;
         };
         function terapkanFilterKatalog() {
             const url = new URL(window.location.href);

@@ -29,6 +29,14 @@
         @media(hover:hover){.event-card:hover .card-inner{box-shadow:0 20px 36px rgba(16,18,40,.3),0 8px 18px rgba(16,18,40,.18)}}
     </style>
     <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}</style>
+    <style>
+        .hero .stats{display:grid;grid-template-columns:repeat(4,minmax(0,230px));justify-content:center;gap:clamp(18px,3vw,48px);width:100%;margin:26px auto 0}
+        .hero .stat{width:100%;min-width:0;min-height:84px;padding:14px 24px;display:flex;align-items:center;gap:16px;border-radius:22px;background:#fff;color:#171717;box-shadow:none}
+        .hero .stat svg{width:30px;height:30px;flex:none;color:#171717}
+        .hero .stat-label{display:block;margin-bottom:2px;color:#777;font-size:14px;line-height:1.2;font-weight:600;white-space:nowrap}
+        .hero .stat strong{display:block;color:#111;font-size:24px;line-height:1.05;font-weight:800}
+        @media(max-width:1000px){.hero .stats{grid-template-columns:repeat(2,minmax(0,260px));gap:16px}}
+        @media(max-width:540px){.hero .stats{grid-template-columns:minmax(0,1fr);gap:12px}.hero .stat{min-height:76px;padding:13px 18px}}    </style>
 </head>
 <body>
     <header class="topbar">
@@ -54,6 +62,8 @@
             <div class="stats" aria-label="Ringkasan kegiatan">
                 <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg><div><span class="stat-label">Total Kegiatan</span><strong>{{ $totalKegiatan }}</strong></div></div>
                 <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/><path d="M9 3h9l4 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M18 3v5h4"/></svg><div><span class="stat-label">Kegiatan Draft</span><strong>{{ $jumlahDraft }}</strong></div></div>
+                <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span class="stat-label">Kegiatan aktif</span><strong>{{ $kegiatanAktif }}</strong></div></div>
+                <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg><div><span class="stat-label">Kegiatan selesai</span><strong>{{ $kegiatanSelesai }}</strong></div></div>
             </div>
         </section>
 
