@@ -64,8 +64,11 @@ class KatalogController extends Controller
 
     public function show($id)
     {
-        $kegiatan = Kegiatan::where('id_kegiatan', $id)
-            ->where('status_publikasi', 'Terbit')
+        $kegiatan = Kegiatan::query()
+            ->join('lembaga', 'kegiatan.id_lembaga', '=', 'lembaga.id_lembaga')
+            ->select('kegiatan.*', 'lembaga.nama_lembaga')
+            ->where('kegiatan.id_kegiatan', $id)
+            ->where('kegiatan.status_publikasi', 'Terbit')
             ->firstOrFail();
     
         return view('katalog.show', [
