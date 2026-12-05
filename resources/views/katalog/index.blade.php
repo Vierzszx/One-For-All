@@ -281,6 +281,11 @@
         <div class="account">
             <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span>
             <span class="account-copy"><strong>{{ $mahasiswa->nama_lengkap ?? 'Mahasiswa FILKOM' }}</strong><span>{{ $mahasiswa->nim ?? 'Temukan kegiatanmu' }}</span></span>
+            @auth
+                @if (auth()->user()->peran === 'Mahasiswa')
+                    <a href="{{ route('dashboard') }}">Dashboard Saya</a>
+                @endif
+            @endauth
             @auth<form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form>@endauth
         </div>
     </header>
