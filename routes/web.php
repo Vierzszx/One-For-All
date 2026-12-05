@@ -7,6 +7,7 @@ use App\Http\Controllers\KegiatanController;
 use App\Http\Middleware\PastikanAdminLembaga;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\DashboardMahasiswaController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -16,7 +17,9 @@ Route::get('/login', [AutentikasiController::class, 'tampilkanLogin'])->name('lo
 
 Route::post('/login', [AutentikasiController::class, 'prosesLogin']);
 
-Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
+Route::get('/dashboard', [DashboardMahasiswaController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
 Route::post('/logout', [AutentikasiController::class, 'logout'])->middleware('auth')->name('logout');
 
