@@ -26,9 +26,14 @@ class KatalogController extends Controller
             ->where('kegiatan.status_publikasi', 'Terbit');
 
         if ($cari !== '') {
-            $query->where('judul', 'like', '%' . $cari . '%');
+            $kataKunci = '%' . $cari . '%';
+        
+            $query->where(function ($pencarian) use ($kataKunci) {
+                $pencarian->where('kegiatan.judul', 'like', $kataKunci)
+                    ->orWhere('lembaga.nama_lembaga', 'like', $kataKunci);
+            });
         }
-
+        
         if ($kategori !== '') {
             $query->where('kategori', $kategori);
         }
