@@ -303,14 +303,34 @@
                     <select id="category-filter" hidden aria-hidden="true"><option value="">Semua Kategori</option>@foreach($daftarKegiatan->pluck('kategori')->filter()->unique()->sort() as $kategori)<option value="{{ $kategori }}">{{ $kategori }}</option>@endforeach</select>
                 </div>
                 <label class="sr-only" for="status-filter">Pilih status pendaftaran</label>
+                @php
+                    $pilihanStatus = [
+                        '' => 'Semua Status',
+                        'open' => 'Pendaftaran dibuka',
+                        'closed' => 'Pendaftaran ditutup',
+                    ];
+                @endphp
                 <div class="custom-select" data-custom-select data-target="status-filter">
-                    <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih status pendaftaran" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>Semua Status</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih status pendaftaran" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>{{ $pilihanStatus[$status] }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
                     <div class="custom-select-menu" role="listbox" aria-label="Status pendaftaran">
-                        <button class="custom-select-option" type="button" role="option" data-value="" aria-selected="true">Semua Status</button>
-                        <button class="custom-select-option" type="button" role="option" data-value="open" aria-selected="false">Pendaftaran dibuka</button>
-                        <button class="custom-select-option" type="button" role="option" data-value="closed" aria-selected="false">Pendaftaran ditutup</button>
+                        @foreach ($pilihanStatus as $nilai => $label)
+                            <button class="custom-select-option"
+                                    type="button"
+                                    role="option"
+                                    data-value="{{ $nilai }}"
+                                    aria-selected="{{ $status === $nilai ? 'true' : 'false' }}">
+                                {{ $label }}
+                            </button>
+                        @endforeach
                     </div>
-                    <select id="status-filter" hidden aria-hidden="true"><option value="">Semua Status</option><option value="open">Pendaftaran dibuka</option><option value="closed">Pendaftaran ditutup</option></select>
+
+                    <select id="status-filter" name="status" hidden aria-hidden="true">
+                        @foreach ($pilihanStatus as $nilai => $label)
+                            <option value="{{ $nilai }}" @selected($status === $nilai)>
+                                {{ $label }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
                 <label class="sr-only" for="org-filter">Pilih lembaga</label>
                 <div class="custom-select" data-custom-select data-target="org-filter">
@@ -566,31 +586,28 @@
             document.getElementById('result-count').textContent = visible + ' kegiatan';
             document.getElementById('no-filter-results').hidden = visible !== 0 || cards.length === 0;
         };
-        [category, status].forEach(select => {
-            select.addEventListener('change', filterCards);
-        });
-        
-        org.addEventListener('change', () => {
+        function terapkanFilterKatalog() {
             const url = new URL(window.location.href);
-
-            const kataKunci = search.value.trim();
-
-            if (kataKunci === '') {
-                url.searchParams.delete('cari');
-            } else {
-                url.searchParams.set('cari', kataKunci);
+        
+            function aturParameter(nama, nilai) {
+                if (nilai === '') {
+                    url.searchParams.delete(nama);
+                } else {
+                    url.searchParams.set(nama, nilai);
+                }
             }
         
-            if (org.value === '') {
-                url.searchParams.delete('lembaga');
-            } else {
-                url.searchParams.set('lembaga', org.value);
-            }
+            aturParameter('cari', search.value.trim());
+            aturParameter('lembaga', org.value);
+            aturParameter('status', status.value);
         
             window.location.assign(url.toString());
-        });
+        }
+        
+        org.addEventListener('change', terapkanFilterKatalog);
+        status.addEventListener('change', terapkanFilterKatalog);
         search.addEventListener('input',filterCards); filterCards();
-    </script>
+        </script>
     @include('partials.logout-confirm')
 </body>
 </html>
