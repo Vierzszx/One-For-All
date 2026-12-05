@@ -79,13 +79,21 @@
                             @endif
                             <div class="activity-shade"></div>
                             <span class="activity-status {{ $kegiatan->status_publikasi === 'Draft' ? 'draft' : ($pendaftaranTerbuka ? 'open' : 'closed') }}">
-                                {{ $kegiatan->status_publikasi === 'Draft' ? 'DRAFT' : ($pendaftaranTerbuka ? 'OPEN' : 'CLOSED') }}
+                                @if ($kegiatan->status_publikasi === 'Nonaktif')
+                                    Telah dilaksanakan
+                                @elseif ($kegiatan->status_publikasi === 'Draft')
+                                    DRAFT
+                                @elseif ($pendaftaranTerbuka)
+                                    OPEN
+                                @else
+                                    CLOSED
+                                @endif
                             </span>
                             <div class="activity-content">
                                 @if ($kegiatan->status_publikasi === 'Terbit')
-                                    <form class="activity-action" method="POST" action="{{ route('kegiatan.nonaktifkan', ['id' => $kegiatan->id_kegiatan]) }}">
+                                    <form class="activity-action" method="POST" action="{{ route('kegiatan.nonaktifkan', ['id' => $kegiatan->id_kegiatan]) }}" onsubmit="return confirm('Hapus kegiatan dari katalog? Kegiatan tetap tersimpan dan akan ditandai Telah dilaksanakan di halaman admin.');">
                                         @csrf @method('PATCH')
-                                        <button class="action-button danger" type="submit">Nonaktifkan Kegiatan</button>
+                                        <button class="action-button danger" type="submit">Delete</button>
                                     </form>
                                 @elseif ($kegiatan->status_publikasi === 'Draft')
                                     <form class="activity-action" method="POST" action="{{ route('kegiatan.terbitkan', ['id' => $kegiatan->id_kegiatan]) }}">
