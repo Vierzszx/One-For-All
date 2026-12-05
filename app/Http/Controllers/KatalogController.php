@@ -13,6 +13,7 @@ class KatalogController extends Controller
             'cari' => ['nullable', 'string', 'max:100'],
             'kategori' => ['nullable', 'string', 'max:255'],
             'lembaga' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', 'string', 'in:open,closed'],
         ], [
             'cari.string' => 'Kata pencarian harus berupa teks.',
             'cari.max' => 'Kata pencarian maksimal 100 karakter.',
@@ -21,6 +22,7 @@ class KatalogController extends Controller
         $cari = trim($data['cari'] ?? '');
         $kategori = trim($data['kategori'] ?? '');
         $lembaga = trim($data['lembaga'] ?? '');
+        $status = $data['status'] ?? '';
 
         $query = Kegiatan::query()
             ->join('lembaga', 'kegiatan.id_lembaga', '=', 'lembaga.id_lembaga')
@@ -44,6 +46,12 @@ class KatalogController extends Controller
             $query->where('lembaga.nama_lembaga', $lembaga);
         }
 
+        if ($status === 'open') {
+            $query->where('kegiatan.batas_pendaftaran', '>=', now());
+        } elseif ($status === 'closed') {
+            $query->where('kegiatan.batas_pendaftaran', '<', now());
+        }
+
         $daftarKategori = Kegiatan::where('status_publikasi', 'Terbit')
             ->distinct()
             ->orderBy('kategori')
@@ -61,12 +69,13 @@ class KatalogController extends Controller
             ->values();
 
         return view('katalog.index', [
-            'daftarLembaga' => $daftarLembaga,
             'daftarKegiatan' => $daftarKegiatan,
             'cari' => $cari,
             'kategori' => $kategori,
             'daftarKategori' => $daftarKategori,
+            'daftarLembaga' => $daftarLembaga,
             'lembaga' => $lembaga,
+            'status' => $status,
         ]);
     }
 
