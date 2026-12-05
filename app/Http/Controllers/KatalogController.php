@@ -12,6 +12,7 @@ class KatalogController extends Controller
         $data = $request->validate([
             'cari' => ['nullable', 'string', 'max:100'],
             'kategori' => ['nullable', 'string', 'max:255'],
+            'lembaga' => ['nullable', 'string', 'max:255'],
         ], [
             'cari.string' => 'Kata pencarian harus berupa teks.',
             'cari.max' => 'Kata pencarian maksimal 100 karakter.',
@@ -19,6 +20,7 @@ class KatalogController extends Controller
 
         $cari = trim($data['cari'] ?? '');
         $kategori = trim($data['kategori'] ?? '');
+        $lembaga = trim($data['lembaga'] ?? '');
 
         $query = Kegiatan::query()
             ->join('lembaga', 'kegiatan.id_lembaga', '=', 'lembaga.id_lembaga')
@@ -38,6 +40,10 @@ class KatalogController extends Controller
             $query->where('kategori', $kategori);
         }
 
+        if ($lembaga !== '') {
+            $query->where('lembaga.nama_lembaga', $lembaga);
+        }
+
         $daftarKategori = Kegiatan::where('status_publikasi', 'Terbit')
             ->distinct()
             ->orderBy('kategori')
@@ -49,6 +55,7 @@ class KatalogController extends Controller
 
         $daftarLembaga = $daftarKegiatan
             ->pluck('nama_lembaga')
+            ->map(fn ($nama) => trim($nama))
             ->unique()
             ->sort()
             ->values();
@@ -59,6 +66,7 @@ class KatalogController extends Controller
             'cari' => $cari,
             'kategori' => $kategori,
             'daftarKategori' => $daftarKategori,
+            'lembaga' => $lembaga,
         ]);
     }
 

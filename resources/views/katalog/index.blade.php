@@ -314,24 +314,24 @@
                 </div>
                 <label class="sr-only" for="org-filter">Pilih lembaga</label>
                 <div class="custom-select" data-custom-select data-target="org-filter">
-                    <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih lembaga" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>Semua Lembaga</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih lembaga" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>{{ $lembaga === '' ? 'Semua Lembaga' : $lembaga }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
                     <div class="custom-select-menu" role="listbox" aria-label="Lembaga penyelenggara">
-                        <button class="custom-select-option" type="button" role="option" data-value="" aria-selected="true">Semua Lembaga</button>
+                        <button class="custom-select-option" type="button" role="option" data-value="" aria-selected="{{ $lembaga === '' ? 'true' : 'false' }}">Semua Lembaga</button>
                         @foreach ($daftarLembaga as $namaLembaga)
                             <button class="custom-select-option"
                                     type="button"
                                     role="option"
                                     data-value="{{ $namaLembaga }}"
-                                    aria-selected="false">
+                                    aria-selected="{{ $lembaga === $namaLembaga ? 'true' : 'false' }}">
                                 {{ $namaLembaga }}
                             </button>
                         @endforeach
                     </div>
-                    <select id="org-filter" hidden aria-hidden="true">
+                    <select id="org-filter" name="lembaga" hidden aria-hidden="true">
                         <option value="">Semua Lembaga</option>
                     
                         @foreach ($daftarLembaga as $namaLembaga)
-                            <option value="{{ $namaLembaga }}">{{ $namaLembaga }}</option>
+                            <option value="{{ $namaLembaga }}" @selected($lembaga === $namaLembaga)>{{ $namaLembaga }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -566,7 +566,29 @@
             document.getElementById('result-count').textContent = visible + ' kegiatan';
             document.getElementById('no-filter-results').hidden = visible !== 0 || cards.length === 0;
         };
-        [category,status,org].forEach(select => select.addEventListener('change',filterCards));
+        [category, status].forEach(select => {
+            select.addEventListener('change', filterCards);
+        });
+        
+        org.addEventListener('change', () => {
+            const url = new URL(window.location.href);
+
+            const kataKunci = search.value.trim();
+
+            if (kataKunci === '') {
+                url.searchParams.delete('cari');
+            } else {
+                url.searchParams.set('cari', kataKunci);
+            }
+        
+            if (org.value === '') {
+                url.searchParams.delete('lembaga');
+            } else {
+                url.searchParams.set('lembaga', org.value);
+            }
+        
+            window.location.assign(url.toString());
+        });
         search.addEventListener('input',filterCards); filterCards();
     </script>
     @include('partials.logout-confirm')
