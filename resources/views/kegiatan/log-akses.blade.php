@@ -1,74 +1,46 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
     <title>Riwayat Akses Pendaftaran | SatuTitik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box}body{margin:0;min-width:320px;background:#f6f7fa;color:#1b1d38;font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.topbar{height:80px;background:#fff;display:flex;align-items:center;padding:0 32px;gap:36px;box-shadow:0 1px 0 #e8e8ed;position:relative;z-index:2}.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:800;letter-spacing:-1px;white-space:nowrap}.brand-logo{width:40px;height:40px;object-fit:contain}.nav{display:flex;align-items:center;justify-content:center;gap:16px;flex:1}.nav a{font-weight:700;padding:11px 24px;border-radius:12px;transition:background .18s ease,color .18s ease}.nav a.active{background:#1b1d38;color:#fff}.nav a:not(.active):hover{background:#f0f1fa;color:#4146a3}.account{display:flex;align-items:center;gap:12px}.avatar,.icon-button{width:40px;height:40px;border-radius:50%;background:#ededf0;display:grid;place-items:center;color:#1b1d38;flex:none}.avatar svg,.icon-button svg{width:19px;height:19px}.account-copy{display:flex;flex-direction:column;line-height:1.25;min-width:150px}.account-copy strong{font-size:13px}.account-copy span{font-size:12px;color:#666b80}.logout-form{margin:0}.icon-button{border:0;border-radius:14px;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}.icon-button:hover{background:#ceced0;color:#4146a3}.hero{background:linear-gradient(110deg,#141526,#343c70);color:#fff;padding:36px max(4.5vw,32px) 34px}.hero-inner{max-width:1400px;margin:auto}.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:14px;color:#d9dbea;font-size:13px}.breadcrumb a{text-decoration:underline;text-underline-offset:3px}.hero h1{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:0 0 8px;font-weight:800}.hero p{font-size:16px;line-height:1.5;max-width:900px;margin:0;color:#f0f1f8}.content{max-width:1400px;margin:0 auto;padding:32px clamp(20px,3vw,46px) 64px}.summary{display:flex;align-items:center;gap:16px;margin-bottom:20px}.summary-icon{width:50px;height:50px;border-radius:15px;background:#e8e9f5;color:#4146a3;display:grid;place-items:center;flex:none}.summary-icon svg{width:24px;height:24px}.summary-label{display:block;color:#6b7082;font-size:13px;font-weight:600}.summary strong{font-size:24px;line-height:1.2}.table-card{overflow:hidden;border:1px solid #e6e8ef;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(27,29,56,.06)}.table-heading{padding:20px 22px;border-bottom:1px solid #e9eaf0}.table-heading h2{margin:0 0 5px;font-size:19px}.table-heading p{margin:0;color:#727789;font-size:13px;line-height:1.5}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:15px 20px;border-bottom:1px solid #eceef3;font-size:14px}th{background:#f8f8fb;color:#5c6172;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafaff}.number{width:75px;color:#777d8e}.nim{color:#5c6172}.time{white-space:nowrap;color:#4146a3;font-weight:600}.empty-row td{text-align:center;padding:42px 20px;color:#73798a}.pagination{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-top:1px solid #eceef3;color:#656b7e;font-size:13px}.page-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:9px;background:#f0f1fa;color:#343cac;font-weight:700}.page-link:hover{background:#4146a3;color:#fff}.page-link.disabled{visibility:hidden}.back-wrap{display:flex;justify-content:flex-start;margin-top:20px}.back-link{display:inline-flex;align-items:center;gap:8px;color:#d94316;font-size:14px;font-weight:700}.back-link:hover{text-decoration:underline;text-underline-offset:3px}@media(max-width:800px){.topbar{height:auto;min-height:72px;padding:14px 20px;gap:15px;flex-wrap:wrap}.brand{font-size:22px}.nav{order:3;flex-basis:100%;justify-content:flex-start}.nav a{padding:9px 14px}.account{margin-left:auto;gap:8px}.account-copy{min-width:0}.account-copy strong{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avatar{display:none}.hero{padding:30px 24px}.content{padding:26px 18px 48px}}@media(max-width:520px){.topbar{padding:12px 14px}.brand-logo{width:34px;height:34px}.nav{gap:4px}.nav a{font-size:13px;padding:9px 12px}.account-copy span{display:none}.account-copy strong{max-width:100px;font-size:11px}.hero{padding:26px 18px}.hero h1{font-size:30px}.content{padding:22px 14px 40px}.table-heading{padding:17px}.table-card{border-radius:14px}th,td{padding:13px 15px}.pagination{padding:13px 14px}.time{white-space:normal;min-width:150px}}
+    </style>
+    <style>
+        .back-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 17px;border:1px solid #ffe0d3;border-radius:11px;background:#fff0e9;color:#d94316;font-size:14px;font-weight:700;box-shadow:0 2px 5px rgba(217,67,22,.06);transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+        .back-link:hover{border-color:#f4511e;background:#f4511e;color:#fff;transform:translateY(-1px);box-shadow:0 5px 12px rgba(244,81,30,.2)}
+        .back-link:active{transform:scale(.98);box-shadow:none}
+        .back-link:focus-visible{outline:3px solid #ff9c79;outline-offset:3px}
+    </style>
 </head>
 <body>
-    <h1>Riwayat Akses Pendaftaran</h1>
-
-    <h2>{{ $kegiatan->judul }}</h2>
-
-    <p>Total akses: {{ $daftarLog->total() }}</p>
-
-    <p>
-        Catatan ini menunjukkan akses menuju formulir eksternal.
-        Satu mahasiswa dapat memiliki beberapa catatan akses.
-        Catatan ini bukan bukti telah menyelesaikan pendaftaran.
-    </p>
-
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th scope="col">No.</th>
-                <th scope="col">Nama mahasiswa</th>
-                <th scope="col">NIM</th>
-                <th scope="col">Waktu akses</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @forelse ($daftarLog as $log)
-                <tr>
-                    <td>{{ $daftarLog->firstItem() + $loop->index }}</td>
-                    <td>{{ $log->nama_lengkap }}</td>
-                    <td>{{ $log->nim }}</td>
-                    <td>{{ $log->waktu_akses }}</td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4">
-                        Belum ada akses pendaftaran untuk kegiatan ini.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-
-    <nav aria-label="Halaman riwayat akses">
-        @if ($daftarLog->previousPageUrl())
-            <a href="{{ $daftarLog->previousPageUrl() }}">
-                Sebelumnya
-            </a>
-        @endif
-
-        <span>
-            Halaman {{ $daftarLog->currentPage() }}
-            dari {{ $daftarLog->lastPage() }}
-        </span>
-
-        @if ($daftarLog->nextPageUrl())
-            <a href="{{ $daftarLog->nextPageUrl() }}">
-                Berikutnya
-            </a>
-        @endif
-    </nav>
-
-    <p>
-        <a href="{{ route('kegiatan.index') }}">
-            Kembali ke Daftar Kegiatan
-        </a>
-    </p>
+    <header class="topbar">
+        <a class="brand" href="{{ route('admin.dashboard') }}" aria-label="SatuTitik, Dashboard"><img src="{{ asset('assets/auth/admin-imgVector1.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
+        <nav class="nav" aria-label="Navigasi utama"><a href="{{ route('admin.dashboard') }}">Dashboard</a><a class="active" href="{{ route('kegiatan.index') }}" aria-current="page">Kelola Kegiatan</a></nav>
+        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><span class="account-copy"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>Admin Lembaga</span></span><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form></div>
+    </header>
+    <main>
+        <section class="hero"><div class="hero-inner"><div class="breadcrumb"><a href="{{ route('kegiatan.index') }}">Kelola Kegiatan</a><span aria-hidden="true">›</span><span>Riwayat Akses</span></div><h1>Riwayat Akses Pendaftaran</h1><p>Catatan akses menuju formulir eksternal untuk kegiatan <strong>{{ $kegiatan->judul }}</strong>.</p></div></section>
+        <section class="content">
+            <div class="summary"><span class="summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="summary-label">Total akses formulir</span><strong>{{ $daftarLog->total() }}</strong></div></div>
+            <section class="table-card" aria-labelledby="table-title"><header class="table-heading"><h2 id="table-title">Mahasiswa yang membuka formulir</h2><p>Satu mahasiswa dapat memiliki beberapa catatan akses. Catatan ini bukan bukti bahwa pendaftaran telah selesai.</p></header>
+                <div class="table-scroll"><table><thead><tr><th class="number" scope="col">No.</th><th scope="col">Nama mahasiswa</th><th scope="col">NIM</th><th scope="col">Waktu akses</th></tr></thead><tbody>
+                    @forelse ($daftarLog as $log)
+                        <tr><td class="number">{{ $daftarLog->firstItem() + $loop->index }}</td><td><strong>{{ $log->nama_lengkap }}</strong></td><td class="nim">{{ $log->nim ?: '—' }}</td><td class="time">{{ \Illuminate\Support\Carbon::parse($log->waktu_akses)->translatedFormat('d F Y, H:i:s') }}</td></tr>
+                    @empty
+                        <tr class="empty-row"><td colspan="4">Belum ada akses pendaftaran untuk kegiatan ini.</td></tr>
+                    @endforelse
+                </tbody></table></div>
+                @if ($daftarLog->hasPages())<nav class="pagination" aria-label="Halaman riwayat akses"><a class="page-link {{ $daftarLog->onFirstPage() ? 'disabled' : '' }}" href="{{ $daftarLog->previousPageUrl() ?? '#' }}" @if($daftarLog->onFirstPage()) aria-disabled="true" @endif>← Sebelumnya</a><span>Halaman {{ $daftarLog->currentPage() }} dari {{ $daftarLog->lastPage() }}</span><a class="page-link {{ $daftarLog->hasMorePages() ? '' : 'disabled' }}" href="{{ $daftarLog->nextPageUrl() ?? '#' }}" @if(!$daftarLog->hasMorePages()) aria-disabled="true" @endif>Berikutnya →</a></nav>@endif
+            </section>
+            <div class="back-wrap"><a class="back-link" href="{{ route('kegiatan.index') }}">← Kembali ke Daftar Kegiatan</a></div>
+        </section>
+    </main>
+    @include('partials.logout-confirm')
 </body>
 </html>

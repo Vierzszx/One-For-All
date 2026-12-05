@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Kegiatan;
+use Illuminate\Support\Facades\DB;
 
 class KatalogController extends Controller
 {
@@ -79,6 +80,15 @@ class KatalogController extends Controller
             ->sort()
             ->values();
 
+        $favoritIds = [];
+        if ($request->user()?->peran === 'Mahasiswa') {
+            $favoritIds = \Illuminate\Support\Facades\DB::table('favorit_kegiatan')
+                ->where('id_pengguna', $request->user()->id_pengguna)
+                ->pluck('id_kegiatan')
+                ->map(fn ($id) => (int) $id)
+                ->all();
+        }
+
         return view('katalog.index', [
             'daftarKegiatan' => $daftarKegiatan,
             'cari' => $cari,
@@ -87,20 +97,37 @@ class KatalogController extends Controller
             'daftarLembaga' => $daftarLembaga,
             'lembaga' => $lembaga,
             'status' => $status,
+            'favoritIds' => $favoritIds,
         ]);
     }
 
-    public function show($id)
+    public function simpanFavorit(Request $request, $id)
     {
-        $kegiatan = Kegiatan::query()
-            ->join('lembaga', 'kegiatan.id_lembaga', '=', 'lembaga.id_lembaga')
-            ->select('kegiatan.*', 'lembaga.nama_lembaga')
-            ->where('kegiatan.id_kegiatan', $id)
-            ->where('kegiatan.status_publikasi', 'Terbit')
+        abort_unless($request->user()->peran === 'Mahasiswa', 403);
+
+        $kegiatan = Kegiatan::where('id_kegiatan', $id)
+            ->where('status_publikasi', 'Terbit')
             ->firstOrFail();
-    
-        return view('katalog.show', [
-            'kegiatan' => $kegiatan,
+
+        DB::table('favorit_kegiatan')->insertOrIgnore([
+            'id_pengguna' => $request->user()->id_pengguna,
+            'id_kegiatan' => $kegiatan->id_kegiatan,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
+
+        return back()->with('sukses', 'Kegiatan ditambahkan ke Favorit.');
+    }
+
+    public function hapusFavorit(Request $request, $id)
+    {
+        abort_unless($request->user()->peran === 'Mahasiswa', 403);
+
+        DB::table('favorit_kegiatan')
+            ->where('id_pengguna', $request->user()->id_pengguna)
+            ->where('id_kegiatan', $id)
+            ->delete();
+
+        return back()->with('sukses', 'Kegiatan dihapus dari Favorit.');
     }
 }

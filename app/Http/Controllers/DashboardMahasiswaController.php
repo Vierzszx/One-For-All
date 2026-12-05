@@ -28,8 +28,17 @@ class DashboardMahasiswaController extends Controller
             ->orderByDesc('log.id_log')
             ->paginate(10);
 
+        $kegiatanFavorit = DB::table('favorit_kegiatan as favorit')
+            ->join('kegiatan', 'kegiatan.id_kegiatan', '=', 'favorit.id_kegiatan')
+            ->join('lembaga', 'lembaga.id_lembaga', '=', 'kegiatan.id_lembaga')
+            ->where('favorit.id_pengguna', $pengguna->id_pengguna)
+            ->select('kegiatan.*', 'lembaga.nama_lembaga')
+            ->orderByDesc('favorit.created_at')
+            ->get();
+
         return view('mahasiswa.dashboard', [
             'riwayatAkses' => $riwayatAkses,
+            'kegiatanFavorit' => $kegiatanFavorit,
         ]);
     }
 }

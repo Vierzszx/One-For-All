@@ -28,7 +28,7 @@ class PendaftaranController extends Controller
 
         if (now()->greaterThan($batasPendaftaran)) {
             return redirect()
-                ->route('katalog.show', ['id' => $id])
+                ->route('katalog.index')
                 ->with('gagal', 'Pendaftaran kegiatan sudah ditutup.');
         }
 

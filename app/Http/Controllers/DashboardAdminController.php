@@ -29,6 +29,17 @@ class DashboardAdminController extends Controller
         )
             ->where('status_publikasi', 'Draft')
             ->count();
+
+        // Jadwal kegiatan menentukan aktif/selesai, bukan batas pendaftarannya.
+        $kegiatanAktif = Kegiatan::where('id_lembaga', $pengguna->id_lembaga)
+            ->where('status_publikasi', 'Terbit')
+            ->where('tanggal_pelaksanaan', '>=', now())
+            ->count();
+
+        $kegiatanSelesai = Kegiatan::where('id_lembaga', $pengguna->id_lembaga)
+            ->whereIn('status_publikasi', ['Terbit', 'Nonaktif'])
+            ->where('tanggal_pelaksanaan', '<', now())
+            ->count();
         
         // mengambil 5 kegiatan yang terakhir diperbarui
         $kegiatanTerbaru = Kegiatan::where (
@@ -45,6 +56,8 @@ class DashboardAdminController extends Controller
             'lembaga' => $lembaga,
             'totalKegiatan' => $totalKegiatan,
             'jumlahDraft' => $jumlahDraft,
+            'kegiatanAktif' => $kegiatanAktif,
+            'kegiatanSelesai' => $kegiatanSelesai,
             'kegiatanTerbaru' => $kegiatanTerbaru,
         ]);
     }
