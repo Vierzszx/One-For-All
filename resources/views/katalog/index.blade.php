@@ -269,7 +269,7 @@
                         ? 'Gratis'
                         : 'Rp ' . number_format($kegiatan->biaya_pendaftaran, 0, ',', '.')),
                 'location' => $kegiatan->lokasi,
-                'org' => 'FILKOM UB',
+                'org' => $kegiatan->nama_lembaga,
                 'open' => $deadline && now()->lte($deadline),
                 'register' => route('pendaftaran.buka', ['id' => $kegiatan->id_kegiatan]),
             ];
@@ -317,9 +317,23 @@
                     <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih lembaga" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>Semua Lembaga</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
                     <div class="custom-select-menu" role="listbox" aria-label="Lembaga penyelenggara">
                         <button class="custom-select-option" type="button" role="option" data-value="" aria-selected="true">Semua Lembaga</button>
-                        <button class="custom-select-option" type="button" role="option" data-value="FILKOM UB" aria-selected="false">FILKOM UB</button>
+                        @foreach ($daftarLembaga as $namaLembaga)
+                            <button class="custom-select-option"
+                                    type="button"
+                                    role="option"
+                                    data-value="{{ $namaLembaga }}"
+                                    aria-selected="false">
+                                {{ $namaLembaga }}
+                            </button>
+                        @endforeach
                     </div>
-                    <select id="org-filter" hidden aria-hidden="true"><option value="">Semua Lembaga</option><option value="FILKOM UB">FILKOM UB</option></select>
+                    <select id="org-filter" hidden aria-hidden="true">
+                        <option value="">Semua Lembaga</option>
+                    
+                        @foreach ($daftarLembaga as $namaLembaga)
+                            <option value="{{ $namaLembaga }}">{{ $namaLembaga }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </form>
             @error('cari')<p role="alert">{{ $message }}</p>@enderror
@@ -332,7 +346,7 @@
                         $mulai = $kegiatan->tanggal_pelaksanaan ? \Illuminate\Support\Carbon::parse($kegiatan->tanggal_pelaksanaan) : null;
                         $deadline = $kegiatan->batas_pendaftaran ? \Illuminate\Support\Carbon::parse($kegiatan->batas_pendaftaran) : null;
                         $isOpen = $deadline && now()->lte($deadline);
-                        $orgName = 'FILKOM UB';
+                        $orgName = $kegiatan->nama_lembaga;
                     @endphp
                     <article class="event-card" tabindex="0" aria-label="{{ $kegiatan->judul }}. Arahkan kursor, tekan Enter, atau ketuk untuk membalik kartu." data-category="{{ mb_strtolower($kegiatan->kategori ?? '') }}" data-org="{{ mb_strtolower($orgName) }}" data-status="{{ $isOpen ? 'open' : 'closed' }}" data-search="{{ mb_strtolower(($kegiatan->judul ?? '').' '.($kegiatan->kategori ?? '').' '.$orgName) }}">
                         <div class="card-inner">

@@ -20,7 +20,10 @@ class KatalogController extends Controller
         $cari = trim($data['cari'] ?? '');
         $kategori = trim($data['kategori'] ?? '');
 
-        $query = Kegiatan::where('status_publikasi', 'Terbit');
+        $query = Kegiatan::query()
+            ->join('lembaga', 'kegiatan.id_lembaga', '=', 'lembaga.id_lembaga')
+            ->select('kegiatan.*', 'lembaga.nama_lembaga')
+            ->where('kegiatan.status_publikasi', 'Terbit');
 
         if ($cari !== '') {
             $query->where('judul', 'like', '%' . $cari . '%');
@@ -36,10 +39,17 @@ class KatalogController extends Controller
             ->pluck('kategori');
 
         $daftarKegiatan = $query
-            ->orderByDesc('created_at')
+            ->orderByDesc('Kegiatan.created_at')
             ->get();
 
+        $daftarLembaga = $daftarKegiatan
+            ->pluck('nama_lembaga')
+            ->unique()
+            ->sort()
+            ->values();
+
         return view('katalog.index', [
+            'daftarLembaga' => $daftarLembaga,
             'daftarKegiatan' => $daftarKegiatan,
             'cari' => $cari,
             'kategori' => $kategori,
