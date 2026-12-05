@@ -15,6 +15,7 @@
         width="300"
     >
 
+    <p>Penyelenggara: {{ $kegiatan->nama_lembaga }}</p>
     <p>Kategori: {{ $kegiatan->kategori }}</p>
     <p>Waktu pelaksanaan: {{ $kegiatan->tanggal_pelaksanaan }}</p>
     <p>Lokasi: {{ $kegiatan->lokasi }}</p>
