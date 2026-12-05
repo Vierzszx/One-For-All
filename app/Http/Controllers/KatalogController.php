@@ -57,8 +57,19 @@ class KatalogController extends Controller
             ->orderBy('kategori')
             ->pluck('kategori');
 
+        $sekarang = now();
+
         $daftarKegiatan = $query
-            ->orderByDesc('Kegiatan.created_at')
+            ->orderByRaw(
+                'CASE WHEN kegiatan.tanggal_pelaksanaan >= ? THEN 0 ELSE 1 END',
+                [$sekarang]
+            )
+            ->orderByRaw(
+                'CASE WHEN kegiatan.tanggal_pelaksanaan >= ? THEN kegiatan.tanggal_pelaksanaan END ASC',
+                [$sekarang]
+            )
+            ->orderByDesc('kegiatan.tanggal_pelaksanaan')
+            ->orderBy('kegiatan.id_kegiatan')
             ->get();
 
         $daftarLembaga = $daftarKegiatan
