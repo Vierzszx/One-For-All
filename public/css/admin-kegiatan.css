@@ -140,3 +140,8 @@
 
     .admin-kegiatan-add { justify-self: end; }
 }
+
+/* Rapatkan identitas admin dan tombol keluar di ujung kanan. */
+.topbar .account-copy {
+    min-width: 0;
+}
