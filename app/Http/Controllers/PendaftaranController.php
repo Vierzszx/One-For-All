@@ -3,47 +3,52 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kegiatan;
+use App\Models\LogAksesPendaftaran;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class PendaftaranController extends Controller
 {
     public function buka(Request $request, $id)
     {
-        // Route sudah memastikan pengguna login.
+        // Klik Daftar wajib memakai sesi mahasiswa (SKF-BR-09).
         if ($request->user()->peran !== 'Mahasiswa') {
             abort(403, 'Pendaftaran kegiatan khusus mahasiswa.');
         }
 
-        // Kegiatan harus sudah diterbitkan.
         $kegiatan = Kegiatan::where('id_kegiatan', $id)
             ->where('status_publikasi', 'Terbit')
             ->firstOrFail();
 
-        // Periksa batas pendaftaran menggunakan waktu server.
-        $batasPendaftaran = Carbon::parse(
-            $kegiatan->batas_pendaftaran
-        );
-
-        if (now()->greaterThan($batasPendaftaran)) {
+        // Closed menolak pencatatan log dan pengalihan baru (SKF-BR-06); waktu server dipakai.
+        if (! $kegiatan->pendaftaranTerbuka()) {
             return redirect()
                 ->route('katalog.show', ['id' => $id])
                 ->with('gagal', 'Pendaftaran kegiatan sudah ditutup.');
         }
 
-        DB::table('log_akses_pendaftaran')->insert([
-            'id_pengguna' => $request->user()->id_pengguna,
-            'id_kegiatan' => $kegiatan->id_kegiatan,
-            'waktu_akses' => now(),
-        ]);
+        // Log disimpan dalam transaksi sebelum tautan dibuka (SKF-F-13).
+        try {
+            DB::transaction(function () use ($request, $kegiatan) {
+                LogAksesPendaftaran::create([
+                    'id_pengguna' => $request->user()->id_pengguna,
+                    'id_kegiatan' => $kegiatan->id_kegiatan,
+                    'waktu_akses' => now(),
+                ]);
+            });
+        } catch (\Throwable $error) {
+            report($error);
+
+            return redirect()
+                ->route('katalog.show', ['id' => $id])
+                ->with('gagal', 'Gagal mencatat akses pendaftaran. Silakan coba lagi.');
+        }
 
         return redirect()->away($kegiatan->tautan_pendaftaran);
     }
 
     public function riwayat(Request $request, $id)
     {
-        // Pastikan kegiatan merupakan milik lembaga admin yang login.
         $kegiatan = Kegiatan::where('id_kegiatan', $id)
             ->where('id_lembaga', $request->user()->id_lembaga)
             ->firstOrFail();

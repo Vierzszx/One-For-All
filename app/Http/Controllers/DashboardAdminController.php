@@ -3,38 +3,33 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kegiatan;
+use App\Models\Lembaga;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class DashboardAdminController extends Controller
 {
-    public function index(Request $request) 
+    public function index(Request $request)
     {
-        // mengambil akun yang sedang login
         $pengguna = $request->user();
+        $lembaga = Lembaga::find($pengguna->id_lembaga);
 
-        // mengambil lembaga milik admin
-        $lembaga = DB::table('lembaga')
-            ->where('id_lembaga', $pengguna->id_lembaga)
-            ->first();
+        $milikLembaga = fn () => Kegiatan::where('id_lembaga', $pengguna->id_lembaga);
 
-        // Menghitung seluruh kegiatan milik lembaga admin.
-        $totalKegiatan = Kegiatan::where('id_lembaga', $pengguna->id_lembaga)
-            ->count();
+        $sekarang = now();
+        $terbit = $milikLembaga()->where('status_publikasi', 'Terbit');
+        $pendaftaranDibuka = (clone $terbit)->where('batas_pendaftaran', '>=', $sekarang);
 
-        // menghitung kegiatan yang masih berupa draft
-        $jumlahDraft = Kegiatan::where (
-            'id_lembaga',
-            $pengguna->id_lembaga
-        )
-            ->where('status_publikasi', 'Draft')
-            ->count();
-        
-        // mengambil 5 kegiatan yang terakhir diperbarui
-        $kegiatanTerbaru = Kegiatan::where (
-            'id_lembaga',
-            $pengguna->id_lembaga
-        )
+        $totalDibuka = (clone $pendaftaranDibuka)->count();
+        $ringkasan = [
+            'total' => $milikLembaga()->count(),
+            'dibuka' => $totalDibuka,
+            'ditutup' => $terbit->count() - $totalDibuka,
+            'mendekati_deadline' => $pendaftaranDibuka
+                ->where('batas_pendaftaran', '<=', $sekarang->copy()->addDays(7))
+                ->count(),
+        ];
+
+        $kegiatanTerbaru = $milikLembaga()
             ->orderByDesc('updated_at')
             ->orderByDesc('id_kegiatan')
             ->limit(6)
@@ -43,8 +38,7 @@ class DashboardAdminController extends Controller
         return view('admin.dashboard', [
             'pengguna' => $pengguna,
             'lembaga' => $lembaga,
-            'totalKegiatan' => $totalKegiatan,
-            'jumlahDraft' => $jumlahDraft,
+            'ringkasan' => $ringkasan,
             'kegiatanTerbaru' => $kegiatanTerbaru,
         ]);
     }

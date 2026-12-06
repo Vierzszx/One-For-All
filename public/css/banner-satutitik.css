@@ -1,0 +1,22 @@
+/* Shared greeting surface for the catalog and account pages. */
+section.greeting-banner {
+    background-color: #222646;
+    background-image: url('../assets/kalender-sapaan.svg'),
+        radial-gradient(ellipse at top right, #444c83, transparent 54%),
+        linear-gradient(110deg, #17192f, #30365e);
+    background-repeat: no-repeat;
+    background-position: right 4% center, center, center;
+    background-size: clamp(160px, 19vw, 260px) auto, cover, cover;
+    padding-right: clamp(200px, 25vw, 340px);
+    color: white;
+    border-radius: 18px;
+}
+section.hero.greeting-banner { width: min(1312px, 91%); margin: 0 auto; box-sizing: border-box; }
+@media (max-width: 650px) {
+    section.greeting-banner {
+        background-size: 88px auto, cover, cover;
+        background-position: right 12px top 12px, center, center;
+        padding-right: 20px;
+    }
+    .greeting-banner h1 { padding-right: 88px; }
+}

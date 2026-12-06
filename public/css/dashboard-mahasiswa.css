@@ -1,0 +1,153 @@
+
+.aktivitas-dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.aktivitas-panel h2 { margin: 0 0 16px; font-size: 20px; }
+.aktivitas-kalender-nav,
+.aktivitas-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.aktivitas-kalender-nav { justify-content: space-between; }
+.aktivitas-kalender-nav .btn { min-width: 42px; text-align: center; }
+.aktivitas-filter { flex-wrap: wrap; }
+.aktivitas-filter select {
+    border: 1px solid #d7d8e2;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+
+.aktivitas-kalender {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    text-align: center;
+}
+
+.aktivitas-hari {
+    color: #555b73;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.aktivitas-tanggal {
+    display: grid;
+    place-items: center;
+    min-height: 36px;
+    border-radius: 7px;
+    background: #f5f6fa;
+    font-size: 14px;
+}
+
+.aktivitas-tanggal[aria-current="date"] { box-shadow: inset 0 0 0 2px #272849; }
+.aktivitas-bertanda {
+    position: relative;
+    cursor: pointer;
+    border: 0;
+    color: inherit;
+    font-weight: 700;
+}
+.aktivitas-bertanda::after {
+    content: "";
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #177245;
+}
+.aktivitas-bertanda:hover { background: #e8f5ed; }
+.aktivitas-bertanda:focus-visible { outline: 2px solid #177245; outline-offset: 2px; }
+
+.aktivitas-dialog {
+    width: min(580px, calc(100% - 32px));
+    max-height: 80vh;
+    padding: 0 18px 18px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 16px;
+    background: white;
+    color: #1b1d38;
+}
+.aktivitas-dialog::backdrop { background: #14162aa8; }
+.aktivitas-dialog-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 16px;
+    background: white;
+}
+.aktivitas-dialog-header h2 { margin: 0; font-size: 19px; }
+.aktivitas-dialog-list { margin: 0; padding: 0; list-style: none; }
+.aktivitas-dialog-list li + li { margin-top: 8px; }
+.aktivitas-dialog-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #ebedf3;
+    border-radius: 10px;
+}
+.aktivitas-dialog-info { overflow-wrap: anywhere; }
+.aktivitas-dialog-info span,
+.aktivitas-dialog-status { color: #555b73; font-size: 13px; }
+.aktivitas-dialog-info span { display: block; margin-top: 4px; }
+.aktivitas-dialog-status { max-width: 8em; text-align: right; }
+.aktivitas-dialog-link:focus-visible { outline: 2px solid #272849; outline-offset: 2px; }
+
+.aktivitas-kosong { margin-bottom: 0; margin-top: 58px; color: #555b73; }
+
+.aktivitas-grafik {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.aktivitas-grafik li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) minmax(24px, auto);
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+.aktivitas-grafik li strong { text-align: right; }
+.aktivitas-grafik-lajur,
+.aktivitas-grafik-lajur > span {
+    display: block;
+    height: 10px;
+    border-radius: 8px;
+    background: #edeef6;
+}
+.aktivitas-grafik-lajur > span { background: #b8421b; }
+
+@media (max-width: 760px) {
+    .aktivitas-dashboard { grid-template-columns: minmax(0, 1fr); }
+}
+
+.aktivitas-rincian-kegiatan {
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+.aktivitas-rincian-kegiatan h3 { margin: 0 0 12px; }
+.aktivitas-rincian-kegiatan dl { margin: 0; }
+.aktivitas-rincian-kegiatan dt { font-weight: 700; }
+.aktivitas-rincian-kegiatan dd { margin: 0 0 10px; }
+.aktivitas-rincian-kegiatan h4 { margin: 16px 0 4px; }
+.aktivitas-deskripsi { white-space: pre-wrap; margin: 0; }

@@ -1,76 +1,62 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $kegiatan->judul }} | SatuTitik</title>
-    <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}</style>
-</head>
-<body>
-    <h1>{{ $kegiatan->judul }}</h1>
+@extends('layouts.halaman')
 
-    <img
-        src="{{ asset('storage/' . $kegiatan->poster) }}"
-        alt="Poster {{ $kegiatan->judul }}"
-        width="300"
-    >
+@section('judul', $kegiatan->judul)
+@section('subjudul', $kegiatan->nama_lembaga . ' • ' . $kegiatan->kategori)
 
-    <p>Penyelenggara: {{ $kegiatan->nama_lembaga }}</p>
-    <p>Kategori: {{ $kegiatan->kategori }}</p>
-    <p>Waktu pelaksanaan: {{ $kegiatan->tanggal_pelaksanaan }}</p>
-    <p>Lokasi: {{ $kegiatan->lokasi }}</p>
-    <p>Batas pendaftaran: {{ $kegiatan->batas_pendaftaran }}</p>
+@section('isi')
+    @php($terbuka = $kegiatan->pendaftaranTerbuka())
+    <div class="detail">
+        <img class="poster" src="{{ asset('storage/' . $kegiatan->poster) }}" alt="Poster {{ $kegiatan->judul }}">
 
-    <h2>Deskripsi Kegiatan</h2>
+        <div class="card">
+            <p class="price">
+                @if ($kegiatan->biaya_pendaftaran === null)
+                    Belum dicantumkan
+                @elseif ($kegiatan->biaya_pendaftaran == 0)
+                    Gratis
+                @else
+                    Rp {{ number_format($kegiatan->biaya_pendaftaran, 0, ',', '.') }}
+                @endif
+            </p>
+            <p class="price-note">Biaya pendaftaran. Pembayaran, jika ada, dilakukan melalui formulir milik panitia.</p>
 
-    <div style="white-space: pre-line;">{{ $kegiatan->deskripsi }}</div>
+            <dl class="info-list" style="margin-top:22px">
+                <div><dt>Waktu pelaksanaan</dt><dd>{{ $kegiatan->tanggal_pelaksanaan->translatedFormat('d F Y, H:i') }} WIB</dd></div>
+                <div><dt>Lokasi</dt><dd>{{ $kegiatan->lokasi }}</dd></div>
+                <div><dt>Batas pendaftaran</dt><dd>{{ $kegiatan->batas_pendaftaran->translatedFormat('d F Y, H:i') }} WIB</dd></div>
+                <div><dt>Status pendaftaran</dt><dd><span class="badge {{ $terbuka ? 'aktif' : 'nonaktif' }}">{{ $terbuka ? 'OPEN' : 'CLOSED' }}</span></dd></div>
+                <div><dt>Penyelenggara</dt><dd>{{ $kegiatan->nama_lembaga }}</dd></div>
+            </dl>
 
-    <h2>Informasi Pembayaran</h2>
+            <h2 class="section-title">Deskripsi Kegiatan</h2>
+            <div class="desc">{{ $kegiatan->deskripsi }}</div>
 
-    <p>
-        Biaya pendaftaran:
+            <div class="actions">
+                @if ($terbuka)
+                    <a class="btn primary" href="{{ route('pendaftaran.buka', ['id' => $kegiatan->id_kegiatan]) }}">Daftar Sekarang</a>
+                @else
+                    <span class="btn disabled" aria-disabled="true">Pendaftaran Ditutup</span>
+                @endif
 
-        @if ($kegiatan->biaya_pendaftaran === null)
-            Belum dicantumkan
-        @elseif ($kegiatan->biaya_pendaftaran == 0)
-            Gratis
-        @else
-            Rp {{ number_format($kegiatan->biaya_pendaftaran, 0, ',', '.') }}
-        @endif
-    </p>
+                @auth
+                    @if (auth()->user()->peran === 'Mahasiswa')
+                        @if ($sudahFavorit)
+                            <form method="POST" action="{{ route('favorit.destroy', ['id' => $kegiatan->id_kegiatan]) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn outline" type="submit">♥ Hapus dari Favorit</button>
+                            </form>
+                        @else
+                            <form method="POST" action="{{ route('favorit.store', ['id' => $kegiatan->id_kegiatan]) }}">
+                                @csrf
+                                <button class="btn outline" type="submit">♡ Simpan ke Favorit</button>
+                            </form>
+                        @endif
+                    @endif
+                @endauth
 
-    @if ($kegiatan->nomor_rekening)
-        <p>Nomor rekening: {{ $kegiatan->nomor_rekening }}</p>
-    @endif
-
-    @if ($kegiatan->qris)
-        <div>
-            <p>QRIS pembayaran:</p>
-
-            <img
-                src="{{ asset('storage/' . $kegiatan->qris) }}"
-                alt="QRIS pembayaran {{ $kegiatan->judul }}"
-                width="200"
-            >
+                <a class="btn ghost" href="{{ route('katalog.index') }}">Kembali ke Katalog</a>
+            </div>
         </div>
-    @endif
-
-    @if (session('gagal'))
-        <p role="alert">{{ session('gagal') }}</p>
-    @endif
-
-    <p>
-        <a href="{{ route('pendaftaran.buka', [
-            'id' => $kegiatan->id_kegiatan,
-        ]) }}">
-            Daftar Kegiatan
-        </a>
-    </p>
-
-    <p>
-        <a href="{{ route('katalog.index') }}">
-            Kembali ke Katalog
-        </a>
-    </p>
-</body>
-</html>
+    </div>
+@endsection

@@ -2,36 +2,74 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Carbon;
+use App\Http\Requests\KegiatanRequest;
 use App\Models\Kegiatan;
+use App\Models\Lembaga;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class KegiatanController extends Controller
 {
-    public function index(Request $request) 
+    /** Kegiatan milik lembaga admin yang login; kegiatan lembaga lain menghasilkan 404. */
+    private function kegiatanMilikLembaga(Request $request, $id): Kegiatan
+    {
+        return Kegiatan::where('id_kegiatan', $id)
+            ->where('id_lembaga', $request->user()->id_lembaga)
+            ->firstOrFail();
+    }
+
+    public function index(Request $request)
     {
         $idLembaga = $request->user()->id_lembaga;
-        $lembaga = DB::table('lembaga')
-            ->where('id_lembaga', $idLembaga)
-            ->first();
+        $lembaga = Lembaga::find($idLembaga);
 
+        $data = $request->validate([
+            'q' => ['nullable', 'string', 'max:150'],
+        ]);
+        $pencarian = trim($data['q'] ?? '');
         $queryLembaga = Kegiatan::where('id_lembaga', $idLembaga);
 
-        $daftarKegiatan = (clone $queryLembaga)
-            ->orderByDesc('created_at')
-            ->get();
-        $totalKegiatan = (clone $queryLembaga)->count();
-        $jumlahDraft = (clone $queryLembaga)
-            ->where('status_publikasi', 'Draft')
-            ->count();
+        if ($pencarian !== '') {
+            $kataKunci = strtr($pencarian, ['!' => '!!', '%' => '!%', '_' => '!_']);
+            $queryLembaga->whereRaw("judul LIKE ? ESCAPE '!'", ['%' . $kataKunci . '%']);
+        }
 
         return view('kegiatan.index', [
-            'daftarKegiatan' => $daftarKegiatan,
+            'daftarKegiatan' => $queryLembaga->orderByDesc('created_at')->get(),
             'lembaga' => $lembaga,
-            'totalKegiatan' => $totalKegiatan,
-            'jumlahDraft' => $jumlahDraft,
+            'pencarian' => $pencarian,
+        ]);
+    }
+
+    /** SKF-F-17: riwayat kegiatan lembaga yang pernah terbit, dengan filter Aktif/Selesai/Nonaktif. */
+    public function riwayat(Request $request)
+    {
+        $data = $request->validate([
+            'status' => ['nullable', 'in:aktif,selesai,nonaktif'],
+        ]);
+        $status = $data['status'] ?? '';
+
+        $query = Kegiatan::where('id_lembaga', $request->user()->id_lembaga)
+            ->whereIn('status_publikasi', ['Terbit', 'Nonaktif']);
+
+        match ($status) {
+            'aktif' => $query->aktif(),
+            'selesai' => $query->selesai(),
+            'nonaktif' => $query->where('status_publikasi', 'Nonaktif'),
+            default => null,
+        };
+
+        $daftarKegiatan = $query
+            ->orderByDesc('waktu_terbit_pertama')
+            ->orderByDesc('id_kegiatan')
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('kegiatan.riwayat', [
+            'daftarKegiatan' => $daftarKegiatan,
+            'lembaga' => Lembaga::find($request->user()->id_lembaga),
+            'status' => $status,
         ]);
     }
 
@@ -40,103 +78,42 @@ class KegiatanController extends Controller
         return view('kegiatan.create');
     }
 
-    public function store(Request $request)
+    public function store(KegiatanRequest $request)
     {
-        $data = $request->validate([
-            'judul' => ['required', 'string', 'max:255'],
-            'kategori' => ['required', 'string', 'max:255'],
-            'deskripsi' => ['required', 'string'],
-            'tanggal_pelaksanaan' => ['required', 'date'],
-            'lokasi' => ['required', 'string', 'max:255'],
-            'batas_pendaftaran' => [
-                'required',
-                'date',
-                'before_or_equal:tanggal_pelaksanaan',
-            ],
-            'tautan_pendaftaran' => ['required', 'url:http,https'],
-            'poster' => [
-                'required',
-                'image',
-                'mimes:jpg,jpeg,png',
-                'max:2048',
-            ],
-                'biaya_pendaftaran' => [
-                'nullable',
-                'integer',
-                'min:0',
-                'max:999999999999',
-            ],
-
-            'nomor_rekening' => ['nullable', 'string', 'max:100'],
-
-            'qris' => [
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png',
-                'max:2048',
-            ],
-        ]);
-
+        $data = $request->validated();
         $lokasiPoster = null;
-        $lokasiQris = null;
 
         try {
-            $lokasiPoster = $request->file('poster')
-                ->store('poster', 'public');
+            $lokasiPoster = $request->file('poster')->store('poster', 'public');
 
             if ($lokasiPoster === false) {
                 throw new \RuntimeException('Poster gagal disimpan.');
             }
 
-            // QRIS hanya disimpan jika pengguna mengunggahnya.
-            if ($request->hasFile('qris')) {
-                $lokasiQris = $request->file('qris')
-                    ->store('qris', 'public');
+            $kegiatan = new Kegiatan();
 
-                if ($lokasiQris === false) {
-                    throw new \RuntimeException('Gambar QRIS gagal disimpan.');
-                }
-            }
+            // Lembaga selalu berasal dari sesi, bukan dari input browser (SKF-BR-02).
+            $kegiatan->id_lembaga = $request->user()->id_lembaga;
+            $kegiatan->judul = $data['judul'];
+            $kegiatan->kategori = $data['kategori'];
+            $kegiatan->deskripsi = $data['deskripsi'];
+            $kegiatan->tanggal_pelaksanaan = Carbon::parse($data['tanggal_pelaksanaan']);
+            $kegiatan->lokasi = $data['lokasi'];
+            $kegiatan->batas_pendaftaran = Carbon::parse($data['batas_pendaftaran']);
+            $kegiatan->tautan_pendaftaran = $data['tautan_pendaftaran'];
+            $kegiatan->poster = $lokasiPoster;
+            $kegiatan->biaya_pendaftaran = $data['biaya_pendaftaran'] ?? null;
+            $kegiatan->status_publikasi = 'Draft';
 
-        // menyimpan data kegiatan baru
-        $kegiatan = new Kegiatan();
-
-        $kegiatan->id_lembaga = $request->user()->id_lembaga;
-        $kegiatan->judul = $data['judul'];
-        $kegiatan->kategori = $data['kategori'];
-        $kegiatan->deskripsi = $data['deskripsi'];
-
-        $kegiatan->tanggal_pelaksanaan = Carbon::parse(
-            $data['tanggal_pelaksanaan']
-        );
-
-        $kegiatan->lokasi = $data['lokasi'];
-
-        $kegiatan->batas_pendaftaran = Carbon::parse(
-            $data['batas_pendaftaran']
-        );
-
-        $kegiatan->tautan_pendaftaran = $data['tautan_pendaftaran'];
-        $kegiatan->poster = $lokasiPoster;
-        $kegiatan->biaya_pendaftaran = $data['biaya_pendaftaran'] ?? null;
-        $kegiatan->nomor_rekening = $data['nomor_rekening'] ?? null;
-        $kegiatan->qris = $lokasiQris;
-        $kegiatan->status_publikasi = 'Draft';
-
-        $kegiatan->save();
+            $kegiatan->save();
         } catch (\Throwable $error) {
-            // Membersihkan file jika proses penyimpanan gagal.
             if ($lokasiPoster) {
                 Storage::disk('public')->delete($lokasiPoster);
             }
-    
-            if ($lokasiQris) {
-                Storage::disk('public')->delete($lokasiQris);
-            }
-    
+
             throw $error;
         }
-    
+
         return redirect()
             ->route('kegiatan.index')
             ->with('sukses', 'Kegiatan berhasil disimpan sebagai Draft.');
@@ -144,108 +121,22 @@ class KegiatanController extends Controller
 
     public function edit(Request $request, $id)
     {
-        $kegiatan = Kegiatan::where('id_kegiatan', $id)
-            ->where('id_lembaga', $request->user()->id_lembaga)
-            ->firstOrFail();
-
         return view('kegiatan.edit', [
-            'kegiatan' => $kegiatan,
+            'kegiatan' => $this->kegiatanMilikLembaga($request, $id),
         ]);
     }
 
-    public function update(Request $request, $id)
+    public function update(KegiatanRequest $request, $id)
     {
-        $kegiatan = Kegiatan::where('id_kegiatan', $id)
-            ->where('id_lembaga', $request->user()->id_lembaga)
-            ->firstOrFail();
+        $kegiatan = $this->kegiatanMilikLembaga($request, $id);
+        $data = $request->validated();
 
-        $data = $request->validate([
-            'judul' => ['required', 'string', 'max:255'],
-            'kategori' => ['required', 'string', 'max:255'],
-            'deskripsi' => ['required', 'string'],
-            'tanggal_pelaksanaan' => ['required', 'date'],
-            'lokasi' => ['required', 'string', 'max:255'],
-
-            'batas_pendaftaran' => [
-                'required',
-                'date',
-                'before_or_equal:tanggal_pelaksanaan',
-            ],
-
-            'tautan_pendaftaran' => ['required', 'url:http,https'],
-
-            'poster' => [
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png',
-                'max:2048',
-            ],
-
-            'biaya_pendaftaran' => [
-                'nullable',
-                'integer',
-                'min:0',
-                'max:9999999999999',
-            ],
-
-            'nomor_rekening' => ['nullable', 'string', 'max:100'],
-
-            'qris' => [
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png',
-                'max:2048',
-            ],
-        ], [
-            // Pesan umum per aturan (bahasa Indonesia, karena APP_LOCALE=en dan tidak ada folder lang/).
-            'required' => ':attribute wajib diisi.',
-            'string' => ':attribute harus berupa teks.',
-            'max.string' => ':attribute maksimal :max karakter.',
-            'date' => ':attribute harus berupa tanggal dan waktu yang valid.',
-            'url' => ':attribute harus berupa tautan http:// atau https:// yang valid.',
-            'integer' => ':attribute harus berupa bilangan bulat.',
-            'uploaded' => ':attribute gagal diunggah. Pastikan ukuran file tidak melebihi 2 MB.',
-
-            'batas_pendaftaran.before_or_equal' => 'Batas pendaftaran tidak boleh melewati waktu pelaksanaan.',
-
-            'biaya_pendaftaran.integer' => 'Biaya pendaftaran harus berupa bilangan bulat.',
-
-            'biaya_pendaftaran.min' => 'Biaya pendaftaran tidak boleh negatif.',
-
-            'biaya_pendaftaran.max' => 'Nominal biaya pendaftaran terlalu besar.',
-
-            'poster.image' => 'Poster harus berupa gambar.',
-            'poster.mimes' => 'Poster harus berformat JPG, JPEG, atau PNG.',
-            'poster.max' => 'Ukuran poster maksimal 2 MB.',
-
-            'qris.image' => 'QRIS harus berupa gambar.',
-            'qris.mimes' => 'QRIS harus berformat JPG, JPEG, atau PNG.',
-            'qris.max' => 'Ukuran gambar QRIS maksimal 2 MB.',
-        ], [
-            'judul' => 'Judul kegiatan',
-            'kategori' => 'Kategori',
-            'deskripsi' => 'Deskripsi',
-            'tanggal_pelaksanaan' => 'Tanggal pelaksanaan',
-            'lokasi' => 'Lokasi',
-            'batas_pendaftaran' => 'Batas pendaftaran',
-            'tautan_pendaftaran' => 'Tautan pendaftaran',
-            'poster' => 'Poster',
-            'biaya_pendaftaran' => 'Biaya pendaftaran',
-            'nomor_rekening' => 'Nomor rekening',
-            'qris' => 'Gambar QRIS',
-        ]);
-
-        // menyimpan jalur gambar lama sebelum ada perubahan
         $posterLama = $kegiatan->poster;
-        $qrisLama = $kegiatan->qris;
-
         $posterBaru = null;
-        $qrisBaru = null;
 
         try {
             if ($request->hasFile('poster')) {
-                $posterBaru = $request->file('poster')
-                    ->store('poster', 'public');
+                $posterBaru = $request->file('poster')->store('poster', 'public');
 
                 if ($posterBaru === false) {
                     throw new \RuntimeException('Poster baru gagal disimpan');
@@ -254,61 +145,34 @@ class KegiatanController extends Controller
                 $kegiatan->poster = $posterBaru;
             }
 
-            if ($request->hasFile('qris')) {
-                $qrisBaru = $request->file('qris')
-                    ->store('qris', 'public');
-
-                if ($qrisBaru === false) {
-                    throw new \RuntimeException('QRIS baru gagal disimpan');
-                }
-
-                $kegiatan->qris = $qrisBaru;
-            }
-
+            // Lembaga, status publikasi, dan waktu terbit pertama tidak berasal dari isian bebas.
             $kegiatan->judul = $data['judul'];
             $kegiatan->kategori = $data['kategori'];
             $kegiatan->deskripsi = $data['deskripsi'];
-
             $kegiatan->tanggal_pelaksanaan = Carbon::parse($data['tanggal_pelaksanaan']);
             $kegiatan->lokasi = $data['lokasi'];
             $kegiatan->batas_pendaftaran = Carbon::parse($data['batas_pendaftaran']);
-
             $kegiatan->tautan_pendaftaran = $data['tautan_pendaftaran'];
             $kegiatan->biaya_pendaftaran = $data['biaya_pendaftaran'] ?? null;
-            $kegiatan->nomor_rekening = $data['nomor_rekening'] ?? null;
 
             $kegiatan->save();
-        } catch (\Throwable $error){
-            // jika gagal, hapus hanya gambar baru
+        } catch (\Throwable $error) {
             if ($posterBaru) {
                 Storage::disk('public')->delete($posterBaru);
-            }
-
-            if ($qrisBaru) {
-                Storage::disk('public')->delete($qrisBaru);
             }
 
             throw $error;
         }
 
-        // gambar lama dihapus setelah pembaruan database berhasil
+        // Poster lama dihapus setelah pembaruan database berhasil.
         if ($posterBaru && $posterLama) {
             Storage::disk('public')->delete($posterLama);
-        }
-
-        if ($qrisBaru && $qrisLama) {
-            Storage::disk('public')->delete($qrisLama);
         }
 
         $pesan = 'Kegiatan berhasil diperbarui.';
 
         // Permintaan dari modal edit (fetch + Accept: application/json).
-        // Jangan mengembalikan redirect: fetch akan mengikutinya, halaman daftar
-        // dirender di balik layar, dan flash 'sukses' habis terbaca di sana
-        // sebelum browser sempat memuat halaman yang dilihat admin.
         if ($request->expectsJson()) {
-            // Flash tetap tersimpan untuk satu request berikutnya,
-            // yaitu saat JS membuka halaman daftar.
             $request->session()->flash('sukses', $pesan);
 
             return response()->json([
@@ -317,28 +181,41 @@ class KegiatanController extends Controller
             ]);
         }
 
-        // Form biasa (halaman edit mandiri) tetap memakai redirect.
         return redirect()
             ->route('kegiatan.index')
             ->with('sukses', $pesan);
     }
 
+    /**
+     * SKF-F-07 / SKF-BR-07: Draft dapat diterbitkan setelah
+     * validasi yang sama dengan penyimpanan. Waktu terbit pertama dicatat
+     * hanya saat pertama kali Terbit.
+     */
     public function terbitkan(Request $request, $id)
     {
-        // Mencari kegiatan milik lembaga admin yang sedang login.
-        $kegiatan = Kegiatan::where('id_kegiatan', $id)
-            ->where('id_lembaga', $request->user()->id_lembaga)
-            ->firstOrFail();
+        $kegiatan = $this->kegiatanMilikLembaga($request, $id);
 
-        // Hanya kegiatan Draft yang dapat diterbitkan melalui tombol ini.
         if ($kegiatan->status_publikasi !== 'Draft') {
             return redirect()
                 ->route('kegiatan.index')
-                ->with('sukses', 'Kegiatan ini sudah bukan berstatus Draft.');
+                ->with('sukses', 'Hanya draf yang dapat diterbitkan.');
         }
 
-        $kegiatan->status_publikasi = 'Terbit';
-        $kegiatan->save();
+        $galat = $kegiatan->galatSebelumTerbit();
+
+        if ($galat !== []) {
+            return redirect()
+                ->route('kegiatan.index')
+                ->with('error', 'Kegiatan belum dapat diterbitkan: ' . implode(' ', array_merge(...array_values($galat))));
+        }
+
+        Kegiatan::whereKey($kegiatan->getKey())
+            ->where('id_lembaga', $request->user()->id_lembaga)
+            ->where('status_publikasi', 'Draft')
+            ->update([
+                'status_publikasi' => 'Terbit',
+                'waktu_terbit_pertama' => now(),
+            ]);
 
         return redirect()
             ->route('kegiatan.index')
@@ -347,21 +224,20 @@ class KegiatanController extends Controller
 
     public function nonaktifkan(Request $request, $id)
     {
-        $kegiatan = Kegiatan::where('id_kegiatan', $id)
-            ->where('id_lembaga', $request->user()->id_lembaga)
-            ->firstOrFail();
-    
+        $kegiatan = $this->kegiatanMilikLembaga($request, $id);
+
         if ($kegiatan->status_publikasi !== 'Terbit') {
             return redirect()
                 ->route('kegiatan.index')
                 ->with('sukses', 'Hanya kegiatan Terbit yang dapat dinonaktifkan.');
         }
-    
+
         $kegiatan->status_publikasi = 'Nonaktif';
         $kegiatan->save();
-    
+
         return redirect()
             ->route('kegiatan.index')
             ->with('sukses', 'Kegiatan berhasil dinonaktifkan.');
     }
+
 }

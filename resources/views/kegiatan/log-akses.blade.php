@@ -1,74 +1,50 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Riwayat Akses Pendaftaran | SatuTitik</title>
-</head>
-<body>
-    <h1>Riwayat Akses Pendaftaran</h1>
+@extends('layouts.halaman')
 
-    <h2>{{ $kegiatan->judul }}</h2>
+@section('judul', 'Riwayat Akses Pendaftaran')
+@section('subjudul', $kegiatan->judul)
 
-    <p>Total akses: {{ $daftarLog->total() }}</p>
+@section('isi')
+    <div class="quick">
+        <span class="badge">Total akses: {{ $daftarLog->total() }}</span>
+    </div>
 
-    <p>
-        Catatan ini menunjukkan akses menuju formulir eksternal.
-        Satu mahasiswa dapat memiliki beberapa catatan akses.
+    <p class="note">
+        Catatan ini menunjukkan akses menuju formulir eksternal. Satu mahasiswa dapat memiliki beberapa catatan akses.
         Catatan ini bukan bukti telah menyelesaikan pendaftaran.
     </p>
 
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th scope="col">No.</th>
-                <th scope="col">Nama mahasiswa</th>
-                <th scope="col">NIM</th>
-                <th scope="col">Waktu akses</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @forelse ($daftarLog as $log)
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
                 <tr>
-                    <td>{{ $daftarLog->firstItem() + $loop->index }}</td>
-                    <td>{{ $log->nama_lengkap }}</td>
-                    <td>{{ $log->nim }}</td>
-                    <td>{{ $log->waktu_akses }}</td>
+                    <th scope="col">No.</th>
+                    <th scope="col">Nama mahasiswa</th>
+                    <th scope="col">NIM</th>
+                    <th scope="col">Waktu akses</th>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="4">
-                        Belum ada akses pendaftaran untuk kegiatan ini.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @forelse ($daftarLog as $log)
+                    <tr>
+                        <td class="num">{{ $daftarLog->firstItem() + $loop->index }}</td>
+                        <td>{{ $log->nama_lengkap }}</td>
+                        <td>{{ $log->nim }}</td>
+                        <td>{{ \Illuminate\Support\Carbon::parse($log->waktu_akses)->translatedFormat('d F Y, H:i') }} WIB</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4" class="empty">Belum ada akses pendaftaran untuk kegiatan ini.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 
-    <nav aria-label="Halaman riwayat akses">
-        @if ($daftarLog->previousPageUrl())
-            <a href="{{ $daftarLog->previousPageUrl() }}">
-                Sebelumnya
-            </a>
-        @endif
+    @if ($daftarLog->hasPages())
+        <nav class="pager" aria-label="Halaman riwayat akses">
+            @if ($daftarLog->previousPageUrl())<a href="{{ $daftarLog->previousPageUrl() }}">Sebelumnya</a>@endif
+            <span>Halaman {{ $daftarLog->currentPage() }} dari {{ $daftarLog->lastPage() }}</span>
+            @if ($daftarLog->nextPageUrl())<a href="{{ $daftarLog->nextPageUrl() }}">Berikutnya</a>@endif
+        </nav>
+    @endif
 
-        <span>
-            Halaman {{ $daftarLog->currentPage() }}
-            dari {{ $daftarLog->lastPage() }}
-        </span>
-
-        @if ($daftarLog->nextPageUrl())
-            <a href="{{ $daftarLog->nextPageUrl() }}">
-                Berikutnya
-            </a>
-        @endif
-    </nav>
-
-    <p>
-        <a href="{{ route('kegiatan.index') }}">
-            Kembali ke Daftar Kegiatan
-        </a>
-    </p>
-</body>
-</html>
+    <div class="actions"><a class="btn ghost" href="{{ route('kegiatan.index') }}">Kembali ke Daftar Kegiatan</a></div>
+@endsection
