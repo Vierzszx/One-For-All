@@ -28,7 +28,8 @@
 .card-inner{box-shadow:0 14px 28px rgba(27,29,56,.2),0 5px 12px rgba(27,29,56,.12);transition:transform .75s cubic-bezier(.23,1,.32,1),box-shadow .25s ease}
         @media(hover:hover){.event-card:hover .card-inner{box-shadow:0 20px 36px rgba(16,18,40,.3),0 8px 18px rgba(16,18,40,.18)}}
     </style>
-    <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}</style>
+    <link rel="stylesheet" href="{{ asset('css/banner-satutitik.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-kegiatan.css') }}">
 </head>
 <body>
     <header class="topbar">
@@ -41,23 +42,34 @@
         </nav>
         <div class="account">
             <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span>
-            <span class="account-copy"><strong>{{ $pengguna->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></span>
+            <a class="account-copy" href="{{ route('profil.edit') }}" title="Profil saya"><strong>{{ $pengguna->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></a>
             
             <form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <h1>Selamat Datang, {{ $lembaga->nama_lembaga ?? 'Admin' }}!</h1>
-            <p>Publikasikan dan kelola informasi berbagai kegiatan dari lembaga Anda untuk seluruh mahasiswa Fakultas Ilmu Komputer Universitas Brawijaya.</p>
-            <div class="stats" aria-label="Ringkasan kegiatan">
-                <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg><div><span class="stat-label">Total Kegiatan</span><strong>{{ $totalKegiatan }}</strong></div></div>
-                <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/><path d="M9 3h9l4 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M18 3v5h4"/></svg><div><span class="stat-label">Kegiatan Draft</span><strong>{{ $jumlahDraft }}</strong></div></div>
-            </div>
+    <main class="admin-dashboard">
+        <section class="hero greeting-banner">
+            <h1>Selamat Datang{{ $lembaga ? ', Admin ' . $lembaga->nama_lembaga : '' }}!</h1>
+            <p>Publikasikan dan kelola kegiatan lembagamu untuk mahasiswa Fakultas Ilmu Komputer.</p>
         </section>
 
-        <section class="content" aria-label="Kegiatan terbaru">
+        <section class="dashboard-summary" aria-label="Ringkasan kegiatan">
+            @foreach ([
+                'total' => 'Total Kegiatan',
+                'dibuka' => 'Pendaftaran Dibuka',
+                'ditutup' => 'Pendaftaran Ditutup',
+                'mendekati_deadline' => 'Mendekati Deadline',
+            ] as $kunci => $label)
+                <div class="dashboard-stat">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h8"/></svg>
+                    <div><span>{{ $label }}</span><strong>{{ $ringkasan[$kunci] }}</strong></div>
+                </div>
+            @endforeach
+        </section>
+
+        <section aria-labelledby="judul-kegiatan-terbaru">
+            <h2 id="judul-kegiatan-terbaru">Kegiatan terbaru</h2>
             <div class="cards">
                 @forelse ($kegiatanTerbaru as $kegiatan)
                     @php($pendaftaranTerbuka = $kegiatan->batas_pendaftaran && now()->lte(\Illuminate\Support\Carbon::parse($kegiatan->batas_pendaftaran)) && $kegiatan->status_publikasi === 'Terbit')
@@ -78,7 +90,7 @@
                                 <h2 class="back-title">{{ $kegiatan->judul }}</h2>
                                 <p class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Pendaftaran sampai {{ \Illuminate\Support\Carbon::parse($kegiatan->batas_pendaftaran)->translatedFormat('d M Y') }}<br>Pelaksanaan {{ \Illuminate\Support\Carbon::parse($kegiatan->tanggal_pelaksanaan)->translatedFormat('d M Y') }}</span></p>
                                 <p class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{{ $kegiatan->lokasi }}</span></p>
-                                <p class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.8-1.8-1.2-3-1.2-1.7 0-3 .8-3 2s1.3 1.8 3 2 3 .8 3 2-1.3 2-3 2c-1.2 0-2.3-.4-3-1.2M12.5 5.5v13"/></svg><span>{{ $kegiatan->status_publikasi }}</span></p>
+                                <p class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.8-1.8-1.2-3-1.2-1.7 0-3 .8-3 2s1.3 1.8 3 2 3 .8 3 2-1.3 2-3 2c-1.2 0-2.3-.4-3-1.2M12.5 5.5v13"/></svg><span>{{ $kegiatan->status_publikasi === 'Nonaktif' ? 'Telah dilaksanakan' : $kegiatan->status_publikasi }}</span></p>
                                 <div class="fee">
                                     <span>Biaya Registrasi</span>
                                     <strong>
@@ -100,7 +112,13 @@
                 @endforelse
             </div>
         </section>
+
+        <section class="dashboard-shortcuts" aria-label="Akses cepat">
+            <div><h2>Punya kegiatan baru?</h2><p>Simpan sebagai draf, lalu terbitkan saat siap.</p><a href="{{ route('kegiatan.create') }}" class="admin-button">Tambah Kegiatan</a></div>
+            <div><h2>Temukan kegiatan FILKOM</h2><p>Lihat kegiatan yang ditampilkan kepada mahasiswa.</p><a href="{{ route('katalog.index') }}" class="admin-button admin-button-secondary">Buka Katalog</a></div>
+        </section>
     </main>
+    <footer class="dashboard-footer"><strong>SatuTitik.</strong><span>Katalog Kegiatan Mahasiswa FILKOM UB</span><span>{{ now()->year }}</span></footer>
     <script>
         document.querySelectorAll('.event-card').forEach(function (card) {
             card.addEventListener('click', function (event) {

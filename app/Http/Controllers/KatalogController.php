@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Favorit;
 use App\Models\Kegiatan;
 
 class KatalogController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, ?string $id = null)
     {
-        $data = $request->validate([
+        $data = $id === null ? $request->validate([
             'cari' => ['nullable', 'string', 'max:100'],
             'kategori' => ['nullable', 'string', 'max:255'],
             'lembaga' => ['nullable', 'string', 'max:255'],
@@ -17,7 +18,7 @@ class KatalogController extends Controller
         ], [
             'cari.string' => 'Kata pencarian harus berupa teks.',
             'cari.max' => 'Kata pencarian maksimal 100 karakter.',
-        ]);
+        ]) : [];
 
         $cari = trim($data['cari'] ?? '');
         $kategori = trim($data['kategori'] ?? '');
@@ -39,7 +40,7 @@ class KatalogController extends Controller
         }
         
         if ($kategori !== '') {
-            $query->where('kategori', $kategori);
+            $query->where('kegiatan.kategori', $kategori);
         }
 
         if ($lembaga !== '') {
@@ -57,6 +58,18 @@ class KatalogController extends Controller
             ->orderBy('kategori')
             ->pluck('kategori');
 
+        // Daftar lembaga mencakup seluruh lembaga yang punya kegiatan Terbit,
+        // bukan hanya yang lolos filter, agar pilihan filter tidak menyusut.
+        $daftarLembaga = Kegiatan::query()
+            ->join('lembaga', 'kegiatan.id_lembaga', '=', 'lembaga.id_lembaga')
+            ->where('kegiatan.status_publikasi', 'Terbit')
+            ->distinct()
+            ->orderBy('lembaga.nama_lembaga')
+            ->pluck('lembaga.nama_lembaga')
+            ->map(fn ($nama) => trim($nama))
+            ->unique()
+            ->values();
+
         $sekarang = now();
 
         $daftarKegiatan = $query
@@ -70,16 +83,25 @@ class KatalogController extends Controller
             )
             ->orderByDesc('kegiatan.tanggal_pelaksanaan')
             ->orderBy('kegiatan.id_kegiatan')
-            ->get();
+            ->paginate(6)
+            ->withPath(route('katalog.index'))
+            ->appends($data);
 
-        $daftarLembaga = $daftarKegiatan
-            ->pluck('nama_lembaga')
-            ->map(fn ($nama) => trim($nama))
-            ->unique()
-            ->sort()
-            ->values();
+        $kegiatanModal = $daftarKegiatan->getCollection();
+        if ($id !== null && ! $kegiatanModal->contains('id_kegiatan', $id)) {
+            $detail = (clone $query)->reorder()->offset(0)->where('kegiatan.id_kegiatan', $id)->firstOrFail();
+            $kegiatanModal = $kegiatanModal->concat([$detail]);
+        }
+
+        // ID kegiatan favorit milik mahasiswa yang login (untuk tombol favorit di popup detail).
+        $pengguna = $request->user();
+        $idFavorit = $pengguna && $pengguna->peran === 'Mahasiswa'
+            ? Favorit::where('id_pengguna', $pengguna->id_pengguna)->pluck('id_kegiatan')->all()
+            : [];
 
         return view('katalog.index', [
+            'idFavorit' => $idFavorit,
+            'kegiatanModal' => $kegiatanModal,
             'daftarKegiatan' => $daftarKegiatan,
             'cari' => $cari,
             'kategori' => $kategori,
@@ -87,20 +109,6 @@ class KatalogController extends Controller
             'daftarLembaga' => $daftarLembaga,
             'lembaga' => $lembaga,
             'status' => $status,
-        ]);
-    }
-
-    public function show($id)
-    {
-        $kegiatan = Kegiatan::query()
-            ->join('lembaga', 'kegiatan.id_lembaga', '=', 'lembaga.id_lembaga')
-            ->select('kegiatan.*', 'lembaga.nama_lembaga')
-            ->where('kegiatan.id_kegiatan', $id)
-            ->where('kegiatan.status_publikasi', 'Terbit')
-            ->firstOrFail();
-    
-        return view('katalog.show', [
-            'kegiatan' => $kegiatan,
         ]);
     }
 }

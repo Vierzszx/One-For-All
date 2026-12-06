@@ -17,6 +17,9 @@ class AutentikasiController extends Controller
         $data = $request->validate([
             'identitas' => ['required', 'string'],
             'password' => ['required', 'string'],
+        ], [
+            'identitas.required' => 'NIM atau email wajib diisi.',
+            'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
         $identitas = trim($data['identitas']);
@@ -29,19 +32,33 @@ class AutentikasiController extends Controller
 
         $kredensial['password'] = $data['password'];
 
-        if (!Auth::attempt($kredensial)) {
+        if (! Auth::attempt($kredensial)) {
             return back()
                 ->withErrors(['identitas' => 'NIM/email atau kata sandi salah'])
-                ->onlyinput('identitas');
+                ->onlyInput('identitas');
         }
 
         $request->session()->regenerate();
 
-        if (Auth::user()->peran === 'Admin Lembaga') {
+        $pengguna = Auth::user();
+
+        // Admin wajib punya afiliasi lembaga valid sebelum membuka dashboard (SKF-F-01).
+        if ($pengguna->peran === 'Admin Lembaga') {
+            if ($pengguna->id_lembaga === null) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return redirect()
+                    ->route('login')
+                    ->withErrors(['identitas' => 'Akun admin belum terhubung dengan lembaga.']);
+            }
+
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->intended(route('dashboard'));
+        // Mahasiswa kembali ke halaman asal, atau ke katalog.
+        return redirect()->intended(route('katalog.index'));
     }
 
     public function logout(Request $request)
@@ -51,6 +68,6 @@ class AutentikasiController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('katalog.index');
     }
 }

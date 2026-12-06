@@ -16,6 +16,7 @@
             .activity-shade{background:linear-gradient(180deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.06) 34%,rgba(15,23,42,.78) 100%)}.activity-content{inset:auto 0 0;height:72%;padding:20px 22px;background:linear-gradient(180deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.86) 18%,rgba(15,23,42,.97) 100%)}@media(max-width:500px){.icon-button{width:34px;height:34px}.icon-button svg{width:17px;height:17px}.activity-content{height:76%;padding:18px}}
             .edit-modal{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:20px}.edit-modal.is-open{display:grid}.edit-modal-backdrop{position:absolute;inset:0;background:rgba(9,12,24,.72);backdrop-filter:blur(5px)}.edit-modal-dialog{position:relative;z-index:1;width:min(1450px,96vw);height:min(92vh,900px);display:grid;grid-template-columns:minmax(300px,.95fr) minmax(500px,1.05fr);overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 28px 80px #0005}.edit-modal-poster{min-height:0;background:#1b2030;overflow:hidden}.edit-modal-poster img{width:100%;height:100%;object-fit:cover;display:block}.edit-modal-form-area{overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding:34px 32px 28px;color:#1b1d38}.edit-modal-form-area h2{font-size:28px;margin:0 0 6px}.edit-modal-intro{margin:0 0 22px;color:#666b80;font-size:14px}.edit-modal-close{position:absolute;right:14px;top:12px;z-index:2;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#edf0f4;color:#1b1d38;font-size:26px;line-height:1;text-align:center;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}.edit-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.edit-form-grid label{display:flex;flex-direction:column;gap:7px;color:#222743;font-size:11px;font-weight:700;text-transform:uppercase}.edit-form-grid input,.edit-form-grid textarea{width:100%;min-width:0;border:1px solid transparent;border-radius:11px;background:#eef0f4;padding:13px 15px;color:#1b1d38;font:500 14px 'DM Sans',sans-serif;text-transform:none;outline:none}.edit-form-grid input:focus,.edit-form-grid textarea:focus{border-color:#4349a7;box-shadow:0 0 0 3px #4349a71a}.edit-form-grid textarea{resize:vertical;min-height:100px}.edit-form-grid input[type=file]{padding:10px;border:1px dashed #c5cada;background:#fff}.edit-form-grid small{color:#6c7285;font-size:11px;font-weight:400;text-transform:none;line-height:1.4}.edit-full{grid-column:1/-1}.edit-payment{margin:22px 0 0;padding:14px 16px 16px;border:1px solid #dce0e8;border-radius:14px}.edit-payment legend{padding:0 8px;font-size:14px;font-weight:700}.edit-payment .edit-form-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.current-qris{display:flex;align-items:center;gap:12px;margin-top:12px;color:#555d71;font-size:12px}.current-qris img{width:68px;height:68px;object-fit:contain;border:1px solid #e1e4ea;border-radius:8px}.edit-modal-actions{display:flex;align-items:center;gap:18px;margin-top:22px}.save-edit-button,.cancel-edit-button{border:0;border-radius:11px;padding:14px 22px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}.save-edit-button{background:#1b1d38;color:#fff;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}.save-edit-button:hover:not(:disabled){background:#292b4a;transform:translateY(-1px);box-shadow:0 4px 10px rgba(27,29,56,.2)}.save-edit-button:active:not(:disabled){background:#343652;transform:translateY(0) scale(.98);box-shadow:none}.save-edit-button:disabled{opacity:.6;cursor:wait}.cancel-edit-button{background:transparent;color:#343cac;text-decoration:underline}.cancel-edit-button:hover{background:#f0f1fa;color:#1b1d38}.cancel-edit-button:active{background:#e5e6f1;transform:scale(.98)}.edit-errors{margin-bottom:16px;padding:12px 15px;border-radius:10px;background:#fee8e8;color:#9c2424;font-size:13px}.edit-errors ul{margin:6px 0 0;padding-left:20px}@media(max-width:900px){.edit-modal-dialog{grid-template-columns:minmax(220px,.7fr) minmax(420px,1.3fr)}.edit-modal-form-area{padding:28px 22px}.edit-payment .edit-form-grid{grid-template-columns:1fr 1fr}}@media(max-width:700px){.edit-modal{padding:10px}.edit-modal-dialog{width:100%;height:96vh;grid-template-columns:1fr;grid-template-rows:180px minmax(0,1fr);border-radius:18px}.edit-modal-poster img{object-position:center 35%}.edit-modal-form-area{padding:24px 18px}.edit-modal-form-area h2{font-size:23px}.edit-form-grid{grid-template-columns:1fr 1fr;gap:12px}.edit-payment .edit-form-grid{grid-template-columns:1fr}.edit-modal-actions{padding-bottom:8px}}
     body.modal-open{overflow:hidden}
+    .activity-actions{display:flex;gap:8px;justify-content:center;margin:0 0 13px}.activity-actions .activity-action{margin:0;flex:1;min-width:0}.activity-actions .action-button{width:100%}
     /* Hover Kelola Kegiatan: angkat card sedikit, poster tetap fokus, tombol punya feedback jelas. */
     .activity-card{transition:transform .24s ease,filter .24s ease}
     .activity-poster{transition:box-shadow .24s ease}
@@ -49,24 +50,39 @@
     </style>
     <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}    
     </style>
+    <link rel="stylesheet" href="{{ asset('css/banner-satutitik.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-kegiatan.css') }}">
 </head>
-<body>
+<body class="admin-kelola">
     <header class="topbar">
         <a class="brand" href="{{ route('admin.dashboard') }}" aria-label="SatuTitik, Dashboard"><img src="{{ asset('assets/auth/admin-imgVector1.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
         <nav class="nav" aria-label="Navigasi utama"><a href="{{ route('admin.dashboard') }}">Dashboard</a><a class="active" href="{{ route('kegiatan.index') }}" aria-current="page">Kelola Kegiatan</a></nav>
-        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><span class="account-copy"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></span><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form></div>
+        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><a class="account-copy" href="{{ route('profil.edit') }}"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></a><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form></div>
     </header>
     <main>
-        <section class="hero">
+        <section class="hero greeting-banner">
             <h1>Selamat Datang, {{ $lembaga->nama_lembaga ?? 'Admin' }}!</h1>
             <p>Publikasikan dan kelola informasi berbagai kegiatan dari lembaga Anda untuk seluruh mahasiswa Fakultas Ilmu Komputer Universitas Brawijaya.</p>
-            <div class="stats" aria-label="Ringkasan kegiatan">
-                <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg><div><span class="stat-label">Total Kegiatan</span><strong>{{ $totalKegiatan }}</strong></div></div>
-                <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/><path d="M9 3h9l4 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M18 3v5h4"/></svg><div><span class="stat-label">Kegiatan Draft</span><strong>{{ $jumlahDraft }}</strong></div></div>
-            </div>
         </section>
         <section class="content" aria-label="Daftar kegiatan">
-            <div class="toolbar"><a class="add-button" href="{{ route('kegiatan.create') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>Tambah Kegiatan</a></div>
+            <div class="admin-kegiatan-toolbar">
+                <form method="GET" action="{{ route('kegiatan.index') }}" class="admin-search" role="search">
+                    <label for="cari-kegiatan">Cari nama kegiatan</label>
+                    <div class="admin-search-fields">
+                        <input id="cari-kegiatan" name="q" type="search" value="{{ $pencarian }}" maxlength="150" placeholder="Masukkan nama kegiatan">
+                        <button class="admin-button" type="submit">Cari</button>
+                        @if ($pencarian !== '')
+                            <a class="admin-button admin-button-secondary" href="{{ route('kegiatan.index') }}">Reset</a>
+                        @endif
+                    </div>
+                </form>
+                <a class="admin-button admin-kegiatan-add" href="{{ route('kegiatan.create') }}">
+                    <span>Tambah Kegiatan</span>
+                    <svg class="admin-kegiatan-add-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
             @if (session('sukses'))<div class="alert success" role="status">{{ session('sukses') }}</div>@endif
             @if (session('error'))<div class="alert error" role="alert">{{ session('error') }}</div>@endif
             <div class="cards">
@@ -136,9 +152,7 @@
                                             'batas_pendaftaran' => \Illuminate\Support\Carbon::parse($kegiatan->batas_pendaftaran)->format('Y-m-d\TH:i'),
                                             'tautan_pendaftaran' => $kegiatan->tautan_pendaftaran,
                                             'poster_url' => asset('storage/' . $kegiatan->poster),
-                                            'qris_url' => $kegiatan->qris ? asset('storage/' . $kegiatan->qris) : null,
                                             'biaya_pendaftaran' => $kegiatan->biaya_pendaftaran,
-                                            'nomor_rekening' => $kegiatan->nomor_rekening,
                                         ])) }}"
                                     >Edit →</button>
                                 </div>
@@ -146,7 +160,14 @@
                         </div>
                     </article>
                 @empty
-                    <div class="empty"><h2>Belum ada kegiatan</h2><p>Tambahkan kegiatan pertama untuk lembagamu.</p><a href="{{ route('kegiatan.create') }}">Tambah Kegiatan</a></div>
+                    <div class="empty">
+                        @if ($pencarian !== '')
+                            <h2>Nama kegiatan tidak ditemukan</h2>
+                            <p>Tidak ada kegiatan yang cocok dengan “{{ $pencarian }}”.</p>
+                        @else
+                            <h2>Belum ada kegiatan</h2>
+                        @endif
+                    </div>
                 @endforelse
             </div>
         </section>
@@ -169,20 +190,17 @@
                         <label>Judul Kegiatan<input name="judul" type="text" maxlength="255" required></label>
                         <label>Kategori<input name="kategori" type="text" maxlength="255" required></label>
                         <label class="edit-full">Deskripsi<textarea name="deskripsi" rows="4" required></textarea></label>
-                        <label>Tanggal Pelaksanaan<input name="tanggal_pelaksanaan" type="datetime-local" required></label>
+                        <label>Waktu pelaksanaan<input name="tanggal_pelaksanaan" type="datetime-local" required></label>
                         <label>Lokasi<input name="lokasi" type="text" maxlength="255" required></label>
                         <label>Batas Pendaftaran<input name="batas_pendaftaran" type="datetime-local" required></label>
                         <label class="edit-full">Tautan Pendaftaran<input name="tautan_pendaftaran" type="url" required></label>
                         <label class="edit-full">Ganti Poster<input name="poster" type="file" accept=".jpg,.jpeg,.png"><small>Kosongkan jika ingin memakai poster saat ini. Maksimal 2 MB.</small></label>
                     </div>
                     <fieldset class="edit-payment">
-                        <legend>Informasi pembayaran (opsional)</legend>
+                        <legend>Informasi biaya</legend>
                         <div class="edit-form-grid">
-                            <label>Biaya Pendaftaran (Rp)<input name="biaya_pendaftaran" type="number" min="0" step="1" placeholder="Contoh: 25000"><small>Isi 0 jika gratis.</small></label>
-                            <label>Nomor Rekening<input name="nomor_rekening" type="text" maxlength="100"></label>
-                            <label>Gambar QRIS<input name="qris" type="file" accept=".jpg,.jpeg,.png"><small>Kosongkan untuk mempertahankan QRIS saat ini.</small></label>
+                            <label>Biaya Pendaftaran (Rp)<input name="biaya_pendaftaran" type="number" min="0" max="9999999999" step="1" placeholder="Contoh: 25000"><small>Boleh kosong. Isi 0 untuk kegiatan gratis. Pembayaran lewat formulir eksternal.</small></label>
                         </div>
-                        <div class="current-qris" id="current-qris" hidden><span>QRIS saat ini</span><img id="edit-qris-preview" src="" alt="QRIS saat ini"></div>
                     </fieldset>
                     <div class="edit-modal-actions">
                         <button class="save-edit-button" type="submit">Simpan Perubahan</button>
@@ -198,8 +216,6 @@
             const form = document.getElementById('edit-activity-form');
             const errorsBox = document.getElementById('edit-errors');
             const posterPreview = document.getElementById('edit-poster-preview');
-            const qrisPreview = document.getElementById('edit-qris-preview');
-            const currentQris = document.getElementById('current-qris');
             const saveButton = form.querySelector('.save-edit-button');
             let lastTrigger = null;
             function closeModal() { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('modal-open'); if (lastTrigger) lastTrigger.focus(); }
@@ -209,9 +225,8 @@
                     const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
                     const data = JSON.parse(new TextDecoder().decode(bytes));
                     lastTrigger = button; form.action = button.dataset.updateUrl; form.reset(); errorsBox.hidden = true; errorsBox.innerHTML = '';
-                    Object.entries(data).forEach(function ([name, value]) { const field = form.elements.namedItem(name); if (field && !['poster_url', 'qris_url'].includes(name)) field.value = value ?? ''; });
+                    Object.entries(data).forEach(function ([name, value]) { const field = form.elements.namedItem(name); if (field && name !== 'poster_url') field.value = value ?? ''; });
                     posterPreview.src = data.poster_url || '';
-                    if (data.qris_url) { qrisPreview.src = data.qris_url; currentQris.hidden = false; } else { currentQris.hidden = true; qrisPreview.removeAttribute('src'); }
                     modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open'); form.querySelector('[name="judul"]').focus();
                 });
             });

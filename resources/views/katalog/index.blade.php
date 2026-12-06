@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <title>Dashboard Mahasiswa | SatuTitik</title>
+    <title>Katalog Kegiatan | SatuTitik</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -243,11 +243,24 @@
         .custom-select-option[aria-selected="true"]:focus-visible { background: #fff0e9; color: #d94316; }
         @media(max-width:720px) { .custom-select-trigger { height: 48px; } }
     </style>
+    <style>
+        .flash{border-radius:12px;padding:14px 18px;margin:0 0 22px;font-size:14px;font-weight:600}.flash.ok{background:#e0f5e9;color:#17683c}.flash.error{background:#fee8e8;color:#9c2424}
+        #event-modal .primary-button.is-disabled{background:#d9dbe6;color:#777d8e;box-shadow:none;pointer-events:none;transform:none}
+        #event-modal .fav-form{margin:0}
+        #event-modal .fav-button{min-height:48px;padding:0 20px;border:2px solid #f4511e;border-radius:11px;background:#fff;color:#d94316;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .15s ease}
+        #event-modal .fav-button:hover{background:#fff0e9;transform:translateY(-1px)}#event-modal .fav-button:active{transform:scale(.97)}#event-modal .fav-button:focus-visible{outline:3px solid #ff9c79;outline-offset:3px}
+        #event-modal .fav-form.is-saved .fav-button{background:#f4511e;color:#fff}
+        .topbar .account .login-link{background:#171a35;color:#fff;padding:10px 20px;border-radius:12px;font-weight:700;font-size:14px;transition:background-color .18s ease}.topbar .account .login-link:hover{background:#292b4a}
+        @media(max-width:720px){#event-modal .fav-button{min-height:48px;font-size:14px}}
+    </style>
+    <link rel="stylesheet" href="{{ asset('css/header-halaman.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/katalog-kegiatan.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/banner-satutitik.css') }}">
 </head>
 <body>
     @php
         $mahasiswa = auth()->user();
-        $modalData = $daftarKegiatan->map(function ($kegiatan) {
+        $modalData = $kegiatanModal->map(function ($kegiatan) use ($idFavorit) {
             $deadline = $kegiatan->batas_pendaftaran
                 ? \Illuminate\Support\Carbon::parse($kegiatan->batas_pendaftaran)
                 : null;
@@ -262,6 +275,8 @@
                     ? \Illuminate\Support\Carbon::parse($kegiatan->tanggal_pelaksanaan)->translatedFormat('d F Y, H:i')
                     : 'Belum ditentukan',
                 'deadline' => $deadline ? $deadline->translatedFormat('d F Y, H:i') : 'Belum ditentukan',
+                'favorit' => in_array($kegiatan->id_kegiatan, $idFavorit ?? []),
+                'favoritUrl' => route('favorit.store', ['id' => $kegiatan->id_kegiatan]),
                 'deadlineIso' => $deadline ? $deadline->toDateString() : null,
                 'fee' => $kegiatan->biaya_pendaftaran === null
                     ? 'Belum dicantumkan'
@@ -275,167 +290,95 @@
             ];
         })->values();
     @endphp
-    <header class="topbar">
-        <a class="brand" href="{{ route('katalog.index') }}" aria-label="SatuTitik, beranda"><img src="{{ asset('assets/auth/student-imgVector5.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
-        
-        <div class="account">
-            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span>
-            <span class="account-copy"><strong>{{ $mahasiswa->nama_lengkap ?? 'Mahasiswa FILKOM' }}</strong><span>{{ $mahasiswa->nim ?? 'Temukan kegiatanmu' }}</span></span>
-            @auth
-                @if (auth()->user()->peran === 'Mahasiswa')
-                    <a href="{{ route('dashboard') }}">Dashboard Saya</a>
-                @endif
-            @endauth
-            @auth<form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form>@endauth
-        </div>
-    </header>
-    <main>
-        <section class="hero"><div class="hero-inner">
-            <h1>Halo, Mahasiswa FILKOM!</h1>
-            <p>Satu titik dua koma, info kegiatan lembaga FILKOM nggak lagi ke mana-mana. Tinggal pilih dan daftar aja!</p>
-            <form class="filters" method="GET" action="{{ route('katalog.index') }}" id="filters">
-                <label class="sr-only" for="cari">Cari kegiatan</label>
-                <input class="search" id="cari" name="cari" type="search" value="{{ $cari }}" placeholder="Cari lomba, penyelenggara, atau kata kunci..." maxlength="100">
-                <label class="sr-only" for="category-filter">Pilih kategori</label>
-                <div class="custom-select" data-custom-select data-target="category-filter">
-                    <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih kategori" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>Semua Kategori</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-                    <div class="custom-select-menu" role="listbox" aria-label="Kategori kegiatan">
-                        <button class="custom-select-option" type="button" role="option" data-value="" aria-selected="true">Semua Kategori</button>
-                        @foreach($daftarKegiatan->pluck('kategori')->filter()->unique()->sort() as $kategori)
-                            <button class="custom-select-option" type="button" role="option" data-value="{{ $kategori }}" aria-selected="false">{{ $kategori }}</button>
-                        @endforeach
-                    </div>
-                    <select id="category-filter" hidden aria-hidden="true"><option value="">Semua Kategori</option>@foreach($daftarKegiatan->pluck('kategori')->filter()->unique()->sort() as $kategori)<option value="{{ $kategori }}">{{ $kategori }}</option>@endforeach</select>
-                </div>
-                <label class="sr-only" for="status-filter">Pilih status pendaftaran</label>
-                @php
-                    $pilihanStatus = [
-                        '' => 'Semua Status',
-                        'open' => 'Pendaftaran dibuka',
-                        'closed' => 'Pendaftaran ditutup',
-                    ];
-                @endphp
-                <div class="custom-select" data-custom-select data-target="status-filter">
-                    <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih status pendaftaran" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>{{ $pilihanStatus[$status] }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-                    <div class="custom-select-menu" role="listbox" aria-label="Status pendaftaran">
-                        @foreach ($pilihanStatus as $nilai => $label)
-                            <button class="custom-select-option"
-                                    type="button"
-                                    role="option"
-                                    data-value="{{ $nilai }}"
-                                    aria-selected="{{ $status === $nilai ? 'true' : 'false' }}">
-                                {{ $label }}
-                            </button>
-                        @endforeach
-                    </div>
-
-                    <select id="status-filter" name="status" hidden aria-hidden="true">
-                        @foreach ($pilihanStatus as $nilai => $label)
-                            <option value="{{ $nilai }}" @selected($status === $nilai)>
-                                {{ $label }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                <label class="sr-only" for="org-filter">Pilih lembaga</label>
-                <div class="custom-select" data-custom-select data-target="org-filter">
-                    <button class="custom-select-trigger" type="button" data-select-trigger aria-label="Pilih lembaga" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>{{ $lembaga === '' ? 'Semua Lembaga' : $lembaga }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-                    <div class="custom-select-menu" role="listbox" aria-label="Lembaga penyelenggara">
-                        <button class="custom-select-option" type="button" role="option" data-value="" aria-selected="{{ $lembaga === '' ? 'true' : 'false' }}">Semua Lembaga</button>
-                        @foreach ($daftarLembaga as $namaLembaga)
-                            <button class="custom-select-option"
-                                    type="button"
-                                    role="option"
-                                    data-value="{{ $namaLembaga }}"
-                                    aria-selected="{{ $lembaga === $namaLembaga ? 'true' : 'false' }}">
-                                {{ $namaLembaga }}
-                            </button>
-                        @endforeach
-                    </div>
-                    <select id="org-filter" name="lembaga" hidden aria-hidden="true">
-                        <option value="">Semua Lembaga</option>
-                    
-                        @foreach ($daftarLembaga as $namaLembaga)
-                            <option value="{{ $namaLembaga }}" @selected($lembaga === $namaLembaga)>{{ $namaLembaga }}</option>
-                        @endforeach
-                    </select>
-                </div>
-            </form>
-            @error('cari')<p role="alert">{{ $message }}</p>@enderror
-        </div></section>
-        <section class="content" aria-label="Daftar kegiatan">
-            <div class="results-head"><h2>Kegiatan untukmu</h2><span class="result-count" id="result-count"></span></div>
-            <div class="cards" id="cards">
-                @forelse($daftarKegiatan as $kegiatan)
-                    @php
-                        $mulai = $kegiatan->tanggal_pelaksanaan ? \Illuminate\Support\Carbon::parse($kegiatan->tanggal_pelaksanaan) : null;
-                        $deadline = $kegiatan->batas_pendaftaran ? \Illuminate\Support\Carbon::parse($kegiatan->batas_pendaftaran) : null;
-                        $isOpen = $deadline && now()->lte($deadline);
-                        $orgName = $kegiatan->nama_lembaga;
-                    @endphp
-                    <article class="event-card" tabindex="0" aria-label="{{ $kegiatan->judul }}. Arahkan kursor, tekan Enter, atau ketuk untuk membalik kartu." data-category="{{ mb_strtolower($kegiatan->kategori ?? '') }}" data-org="{{ mb_strtolower($orgName) }}" data-status="{{ $isOpen ? 'open' : 'closed' }}" data-search="{{ mb_strtolower(($kegiatan->judul ?? '').' '.($kegiatan->kategori ?? '').' '.$orgName) }}">
-                        <div class="card-inner">
-                            <div class="card-face card-front">
-                                @if($kegiatan->poster)
-                                    <img src="{{ asset('storage/'.$kegiatan->poster) }}" alt="Poster {{ $kegiatan->judul }}" class="poster-zoomable" data-poster-title="{{ $kegiatan->judul }}" tabindex="0" role="button" loading="lazy">
-                                @else
-                                    <div class="poster-placeholder">Poster kegiatan</div>
-                                @endif
-                                <span class="tag">{{ $kegiatan->kategori ?? 'Kegiatan' }}</span>
-                                <span class="status {{ $isOpen ? '' : 'closed' }}">{{ $isOpen ? 'OPEN' : 'CLOSE' }}</span>
-                            </div>
-                            <div class="card-face card-back">
-                                <div class="back-poster">
-                                    @if($kegiatan->poster)
-                                        <img src="{{ asset('storage/'.$kegiatan->poster) }}" alt="Poster {{ $kegiatan->judul }}" class="poster-zoomable" data-poster-title="{{ $kegiatan->judul }}" tabindex="0" role="button" loading="lazy">
-                                    @else
-                                        <div class="poster-placeholder">Poster kegiatan</div>
-                                    @endif
-                                    <span class="tag">{{ $kegiatan->kategori ?? 'Kegiatan' }}</span>
-                                </div>
-                                <div class="back-content">
-                                    <p class="org-line">{{ $orgName }} <span class="dept">• {{ $kegiatan->kategori ?? 'Kegiatan' }}</span></p>
-                                    <h3 class="card-title">{{ $kegiatan->judul }}</h3>
-                                    <div class="meta">
-                                        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{{ $mulai ? $mulai->translatedFormat('d M Y, H:i') : 'Jadwal menyusul' }}</p>
-                                        <p class="deadline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Batas: {{ $deadline ? $deadline->translatedFormat('d M Y, H:i') : 'Belum ditentukan' }}</p>
-                                        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ $kegiatan->lokasi ?: 'Lokasi menyusul' }}</p>
-                                    </div>
-                                    <div class="card-bottom">
-                                        <div><span class="fee-label">Biaya Registrasi</span><strong class="fee-value">
-                                                @if ($kegiatan->biaya_pendaftaran === null)
-                                                    Belum dicantumkan
-                                                @elseif ($kegiatan->biaya_pendaftaran == 0)
-                                                    Gratis
-                                                @else
-                                                    Rp {{ number_format($kegiatan->biaya_pendaftaran, 0, ',', '.') }}
-                                                @endif
-                                            </strong></div>
-                                        <button class="detail-button" type="button" data-open-modal data-id="{{ $kegiatan->id_kegiatan }}">Lihat Detail <span aria-hidden="true">→</span></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                @empty
-                    <div class="empty"><h2>Belum ada kegiatan</h2><p>Kegiatan yang sudah diterbitkan akan tampil di sini.</p></div>
-                @endforelse
-            </div>
-            <p class="empty" id="no-filter-results" hidden>Tidak ada kegiatan yang cocok dengan filter pilihanmu.</p>
+    @include('partials.header-halaman')
+    <main class="catalog-page">
+        <section class="catalog-banner greeting-banner">
+            <div><h1>Katalog Kegiatan</h1><p>Temukan kegiatan mahasiswa FILKOM yang sesuai dengan minatmu.</p></div>
         </section>
+        <form class="catalog-search" id="filters" method="GET" action="{{ route('katalog.index') }}">
+            <label class="keyword"><span aria-hidden="true">⚲</span><input type="search" name="cari" value="{{ $cari }}" maxlength="100" aria-label="Cari kegiatan" placeholder="Cari judul kegiatan..."></label>
+            <select name="kategori" aria-label="Kategori">
+                <option value="">Semua kategori</option>
+                @foreach ($daftarKategori as $nama)<option @selected($nama === $kategori)>{{ $nama }}</option>@endforeach
+            </select>
+            <select name="lembaga" aria-label="Lembaga">
+                <option value="">Semua lembaga</option>
+                @foreach ($daftarLembaga as $nama)<option @selected($nama === $lembaga)>{{ $nama }}</option>@endforeach
+            </select>
+            <select name="status" aria-label="Status pendaftaran">
+                <option value="">Semua status</option>
+                <option value="open" @selected($status === 'open')>Dibuka</option>
+                <option value="closed" @selected($status === 'closed')>Ditutup</option>
+            </select>
+            <button class="catalog-cta" type="submit">Cari</button>
+        </form>
+        @if ($errors->any())<p class="flash error" role="alert">{{ $errors->first() }}</p>@endif
+        @if (session('gagal'))<p class="flash error" role="alert">{{ session('gagal') }}</p>@endif
+        @if (session('pesan_favorit'))<p class="flash ok" role="status">{{ session('pesan_favorit') }}</p>@endif
+        <section class="catalog-grid" aria-label="Daftar kegiatan">
+            @forelse ($daftarKegiatan as $kegiatan)
+                <article class="catalog-card">
+                    <button class="catalog-hit" type="button" data-open-modal data-id="{{ $kegiatan->id_kegiatan }}" aria-label="Lihat detail {{ $kegiatan->judul }}" aria-haspopup="dialog"></button>
+                    <div class="catalog-turn">
+                    <div class="catalog-front">
+                    <div class="catalog-cover">
+                        <div class="cover-type" aria-hidden="true">
+                            <small>{{ $kegiatan->nama_lembaga }}</small><strong>{{ $kegiatan->judul }}</strong><span>{{ $kegiatan->tanggal_pelaksanaan->format('d / m') }}</span>
+                        </div>
+                        @if ($kegiatan->poster)
+                            <img src="{{ asset('storage/'.$kegiatan->poster) }}" alt="Poster {{ $kegiatan->judul }}" loading="lazy">
+                        @endif
+                    </div>
+                        <div class="catalog-front-caption">
+                            <span>{{ $kegiatan->nama_lembaga }} · {{ $kegiatan->kategori }}</span>
+                            <h2>{{ $kegiatan->judul }}</h2>
+                            <span class="catalog-detail-label">Lihat detail →</span>
+                        </div>
+                    </div>
+                    <div class="catalog-info">
+                        <div class="organizer"><strong>{{ $kegiatan->nama_lembaga }}</strong><span>{{ $kegiatan->pendaftaranTerbuka() ? 'Dibuka' : 'Ditutup' }}</span></div>
+                        <h2>{{ $kegiatan->judul }}</h2><p>{{ $kegiatan->kategori }}</p>
+                        <ul><li><i aria-hidden="true">▦</i>{{ $kegiatan->tanggal_pelaksanaan->translatedFormat('j F Y, H:i') }} WIB</li>
+                            <li><i aria-hidden="true">◷</i>Batas: {{ $kegiatan->batas_pendaftaran->translatedFormat('j F Y, H:i') }} WIB</li>
+                            <li><i aria-hidden="true">⌖</i>{{ $kegiatan->lokasi }}</li></ul>
+                        <div class="catalog-actions"><div><small>Biaya pendaftaran</small><strong>{{ $kegiatan->biaya_pendaftaran === null ? 'Belum dicantumkan' : ($kegiatan->biaya_pendaftaran == 0 ? 'Gratis' : 'Rp'.number_format($kegiatan->biaya_pendaftaran, 0, ',', '.')) }}</strong></div>
+                            <span class="catalog-cta">Lihat detail →</span></div>
+                    </div>
+                    </div>
+                </article>
+            @empty
+                <div class="catalog-empty"><p>Belum ada kegiatan yang sesuai.</p><a href="{{ route('katalog.index') }}">Lihat semua kegiatan</a></div>
+            @endforelse
+        </section>
+        <div class="catalog-pages">
+            <span>Menampilkan {{ $daftarKegiatan->count() }} dari {{ $daftarKegiatan->total() }} kegiatan</span>
+            @if ($daftarKegiatan->hasPages())
+                <nav aria-label="Halaman katalog">
+                    @if ($daftarKegiatan->previousPageUrl())<a href="{{ $daftarKegiatan->previousPageUrl() }}">Sebelumnya</a>@endif
+                    @foreach ($daftarKegiatan->getUrlRange(max(1,$daftarKegiatan->currentPage()-1), min($daftarKegiatan->lastPage(),$daftarKegiatan->currentPage()+1)) as $nomor => $url)
+                        <a href="{{ $url }}" @if ($nomor === $daftarKegiatan->currentPage()) aria-current="page" @endif>{{ $nomor }}</a>
+                    @endforeach
+                    @if ($daftarKegiatan->nextPageUrl())<a href="{{ $daftarKegiatan->nextPageUrl() }}">Berikutnya</a>@endif
+                </nav>
+            @endif
+        </div>
     </main>
+    <footer class="catalog-footer"><strong>SatuTitik.</strong><span>Katalog Kegiatan Mahasiswa FILKOM UB</span><span>{{ now()->year }}</span></footer>
     <div class="modal-backdrop" id="event-modal" aria-hidden="true">
         <section class="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-head"><h2 id="modal-title"></h2><button class="modal-close" type="button" aria-label="Tutup detail">×</button></div>
             <div class="modal-content">
+                @if (request()->routeIs('katalog.show') && session('gagal'))
+                    <div class="flash error" role="alert">{{ session('gagal') }}</div>
+                @endif
                 <div class="modal-poster" id="modal-poster" tabindex="0" role="button" aria-label="Buka poster ukuran penuh"><span class="modal-tag" id="modal-tag"></span></div>
                 <div class="price-bar"><div><span class="fee-label">Biaya Registrasi</span><strong class="fee-value" id="modal-fee"></strong></div><span class="remaining" id="modal-remaining"></span></div>
                 <h3 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Periode Pendaftaran</h3>
-                <div class="period"><div class="period-row"><span>Tanggal Pelaksanaan:</span><strong id="modal-start"></strong></div><div class="period-row deadline-row"><span>Batas Akhir (Deadline):</span><strong id="modal-deadline"></strong></div></div>
+                <div class="period"><div class="period-row"><span>Waktu pelaksanaan:</span><strong id="modal-start"></strong></div><div class="period-row deadline-row"><span>Batas Akhir (Deadline):</span><strong id="modal-deadline"></strong></div></div>
                 <h3 class="section-title"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 10v7m0-10h.01" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>Deskripsi &amp; Informasi Kegiatan</h3>
                 <div class="description" id="modal-description"></div>
                 <p class="modal-empty" id="modal-extra"></p>
-                <div class="modal-actions"><a class="primary-button" id="modal-register" href="#">Daftar Sekarang</a><button class="back-link modal-back" type="button">Kembali ke Daftar Kegiatan</button></div>
+                <div class="modal-actions"><a class="primary-button" id="modal-register" href="#">Daftar Sekarang</a>@auth @if (auth()->user()->peran === 'Mahasiswa')<form class="fav-form" id="modal-favorit-form" method="POST">@csrf<input type="hidden" name="_method" id="modal-favorit-method" value="POST"><button class="fav-button" id="modal-favorit-button" type="submit"></button></form>@endif @endauth<button class="back-link modal-back" type="button">Kembali ke Daftar Kegiatan</button></div>
             </div>
         </section>
     </div>
@@ -449,11 +392,13 @@
         const posterLightbox = document.getElementById('poster-lightbox');
         const posterLightboxImage = document.getElementById('poster-lightbox-image');
         let posterOpener = null;
-        const cards = [...document.querySelectorAll('.event-card')];
-        const esc = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        const showModal = (card) => {
-            const item = @json($modalData);
-            const data = item.find(entry => String(entry.id) === card.querySelector('[data-open-modal]').dataset.id);
+        const detailAwal = @json(request()->route('id'));
+        const detailPath = window.location.pathname;
+        let tombolDetailAktif = null;
+        const items = @json($modalData);
+        const showModal = (id, button = null) => {
+            tombolDetailAktif = button;
+            const data = items.find(entry => String(entry.id) === String(id));
             if (!data) return;
             document.getElementById('modal-title').textContent = data.title;
             document.getElementById('modal-tag').textContent = data.category || 'Kegiatan';
@@ -462,7 +407,21 @@
             document.getElementById('modal-deadline').textContent = data.deadline;
             document.getElementById('modal-description').textContent = data.description || 'Informasi kegiatan belum tersedia.';
             document.getElementById('modal-extra').textContent = [data.org, data.location].filter(Boolean).join(' • ');
-            document.getElementById('modal-register').href = data.register;
+            const register = document.getElementById('modal-register');
+            if (data.open) {
+                register.href = data.register; register.textContent = 'Daftar Sekarang';
+                register.classList.remove('is-disabled'); register.removeAttribute('aria-disabled');
+            } else {
+                register.removeAttribute('href'); register.textContent = 'Pendaftaran Ditutup';
+                register.classList.add('is-disabled'); register.setAttribute('aria-disabled', 'true');
+            }
+            const favForm = document.getElementById('modal-favorit-form');
+            if (favForm) {
+                favForm.action = data.favoritUrl;
+                document.getElementById('modal-favorit-method').value = data.favorit ? 'DELETE' : 'POST';
+                document.getElementById('modal-favorit-button').textContent = data.favorit ? '♥ Hapus dari Favorit' : '♡ Simpan ke Favorit';
+                favForm.classList.toggle('is-saved', !!data.favorit);
+            }
             const remain = document.getElementById('modal-remaining');
             if (data.open && data.deadline !== 'Belum ditentukan') {
                 const deadline = new Date(data.deadlineIso + 'T00:00:00');
@@ -475,7 +434,15 @@
             if (data.poster) { const img = document.createElement('img'); img.src = data.poster; img.alt = 'Poster ' + data.title; poster.prepend(img); }
             modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); document.querySelector('.modal-close').focus();
         };
-        const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); };
+        const closeModal = () => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+            if (detailAwal && window.location.pathname === detailPath) {
+                history.replaceState(null, '', document.getElementById('filters').action);
+            }
+            if (tombolDetailAktif) tombolDetailAktif.focus();
+        };
         const openPosterLightbox = (src, alt, opener) => {
             if (!src) return;
             posterOpener = opener || null;
@@ -494,19 +461,13 @@
             if (posterOpener && posterOpener.isConnected) posterOpener.focus();
             posterOpener = null;
         };
-        document.querySelectorAll('.event-card').forEach(card => {
-            card.addEventListener('click', event => {
-                if (event.target.closest('button, a, form')) return;
-                if (window.matchMedia('(hover: none)').matches) card.classList.toggle('is-flipped');
-            });
-            card.addEventListener('keydown', event => {
-                if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('button, a, form')) {
-                    event.preventDefault();
-                    card.classList.toggle('is-flipped');
-                }
-            });
+        document.querySelectorAll('[data-open-modal]').forEach(button => {
+            button.addEventListener('click', () => showModal(button.dataset.id, button));
         });
-        document.querySelectorAll('[data-open-modal]').forEach(button => button.addEventListener('click', () => showModal(button.closest('.event-card'))));
+        for (const image of document.querySelectorAll('.catalog-cover img')) {
+            image.addEventListener('error', () => image.remove(), {once: true});
+            if (image.complete && !image.naturalWidth) image.remove();
+        }
         document.querySelectorAll('.modal-close,.modal-back').forEach(button => button.addEventListener('click',closeModal));
         modal.addEventListener('click',event => { if(event.target === modal) closeModal(); });
         document.querySelectorAll('.poster-zoomable').forEach(image => {
@@ -541,77 +502,7 @@
             if (posterLightbox.classList.contains('is-open')) { closePosterLightbox(); return; }
             if (modal.classList.contains('open')) closeModal();
         });
-        document.querySelectorAll('[data-custom-select]').forEach(control => {
-            const select = document.getElementById(control.dataset.target);
-            const trigger = control.querySelector('[data-select-trigger]');
-            const label = trigger.querySelector('[data-select-label]');
-            const menu = control.querySelector('[role="listbox"]');
-            const options = [...menu.querySelectorAll('[role="option"]')];
-            const close = () => { control.classList.remove('is-open'); trigger.setAttribute('aria-expanded', 'false'); };
-            const open = () => { control.classList.add('is-open'); trigger.setAttribute('aria-expanded', 'true'); };
-            const choose = option => {
-                select.value = option.dataset.value;
-                label.textContent = option.textContent.trim();
-                options.forEach(item => item.setAttribute('aria-selected', String(item === option)));
-                close();
-                select.dispatchEvent(new Event('change', { bubbles: true }));
-                trigger.focus();
-            };
-            trigger.addEventListener('click', () => control.classList.contains('is-open') ? close() : open());
-            trigger.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && control.classList.contains('is-open')) {
-                    event.preventDefault(); close(); return;
-                }
-                if (['ArrowDown', 'Enter', ' '].includes(event.key)) {
-                    event.preventDefault(); open();
-                    const selected = options.findIndex(option => option.dataset.value === select.value);
-                    options[Math.max(0, selected)].focus();
-                }
-            });
-            options.forEach((option, index) => {
-                option.addEventListener('click', () => choose(option));
-                option.addEventListener('keydown', event => {
-                    if (event.key === 'Escape') { event.preventDefault(); close(); trigger.focus(); }
-                    else if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
-                        event.preventDefault();
-                        const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length;
-                        options[next].focus();
-                    } else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(option); }
-                });
-            });
-            document.addEventListener('click', event => { if (!control.contains(event.target)) close(); });
-        });
-        const category = document.getElementById('category-filter'), status = document.getElementById('status-filter'), org = document.getElementById('org-filter'), search = document.getElementById('cari');
-        const filterCards = () => {
-            let visible = 0; const term = search.value.trim().toLocaleLowerCase('id');
-            cards.forEach(card => {
-                const matches = (!category.value || card.dataset.category === category.value.toLocaleLowerCase('id')) && (!status.value || card.dataset.status === status.value) && (!org.value || card.dataset.org === org.value.toLocaleLowerCase('id')) && (!term || card.dataset.search.includes(term));
-                card.hidden = !matches; if(matches) visible++;
-            });
-            document.getElementById('result-count').textContent = visible + ' kegiatan';
-            document.getElementById('no-filter-results').hidden = visible !== 0 || cards.length === 0;
-        };
-        function terapkanFilterKatalog() {
-            const url = new URL(window.location.href);
-        
-            function aturParameter(nama, nilai) {
-                if (nilai === '') {
-                    url.searchParams.delete(nama);
-                } else {
-                    url.searchParams.set(nama, nilai);
-                }
-            }
-        
-            aturParameter('cari', search.value.trim());
-            aturParameter('lembaga', org.value);
-            aturParameter('status', status.value);
-        
-            window.location.assign(url.toString());
-        }
-        
-        org.addEventListener('change', terapkanFilterKatalog);
-        status.addEventListener('change', terapkanFilterKatalog);
-        search.addEventListener('input',filterCards); filterCards();
+        if (detailAwal !== null) showModal(detailAwal);
         </script>
     @include('partials.logout-confirm')
 </body>
