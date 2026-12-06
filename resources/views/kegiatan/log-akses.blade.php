@@ -3,6 +3,10 @@
 @section('judul', 'Riwayat Akses Pendaftaran')
 @section('subjudul', $kegiatan->judul)
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/admin-kegiatan.css') }}">
+@endpush
+
 @section('isi')
     <div class="quick">
         <span class="badge">Total akses: {{ $daftarLog->total() }}</span>

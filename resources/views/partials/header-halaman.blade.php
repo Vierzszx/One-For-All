@@ -1,9 +1,9 @@
 @php($pengguna = auth()->user())
-@php($headerAdminKatalog = $pengguna && $pengguna->peran === 'Admin Lembaga' && request()->routeIs('katalog.*'))
-<header @class(['st-header', 'st-header--admin-katalog' => $headerAdminKatalog])>
-        <a class="st-header__brand" href="{{ $pengguna && $pengguna->peran === 'Admin Lembaga' ? route('admin.dashboard') : route('katalog.index') }}" aria-label="SatuTitik, beranda"><img src="{{ asset('assets/auth/student-imgVector5.svg') }}" alt=""><span>SatuTitik.</span></a>
+@php($headerAdmin = $pengguna && $pengguna->peran === 'Admin Lembaga')
+<header @class(['st-header', 'st-header--admin' => $headerAdmin])>
+        <a class="st-header__brand" href="{{ $headerAdmin ? route('admin.dashboard') : route('katalog.index') }}" aria-label="SatuTitik, beranda"><img src="{{ asset('assets/auth/student-imgVector5.svg') }}" alt=""><span>SatuTitik.</span></a>
         <nav class="st-header__nav" aria-label="Navigasi utama">
-            @if ($pengguna && $pengguna->peran === 'Admin Lembaga')
+            @if ($headerAdmin)
                 <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
                 <a href="{{ route('kegiatan.index') }}" @class(['active' => request()->routeIs('kegiatan.*') && ! request()->routeIs('kegiatan.riwayat')])>Kelola Kegiatan</a>
             @else
@@ -16,7 +16,7 @@
         </nav>
         <div class="st-header__account">
             @if ($pengguna)
-                @if ($headerAdminKatalog)
+                @if ($headerAdmin)
                     <span class="st-header__avatar" aria-hidden="true">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg>
                     </span>

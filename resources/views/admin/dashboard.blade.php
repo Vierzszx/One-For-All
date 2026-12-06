@@ -28,25 +28,12 @@
 .card-inner{box-shadow:0 14px 28px rgba(27,29,56,.2),0 5px 12px rgba(27,29,56,.12);transition:transform .75s cubic-bezier(.23,1,.32,1),box-shadow .25s ease}
         @media(hover:hover){.event-card:hover .card-inner{box-shadow:0 20px 36px rgba(16,18,40,.3),0 8px 18px rgba(16,18,40,.18)}}
     </style>
+    <link rel="stylesheet" href="{{ asset('css/header-halaman.css') }}">
     <link rel="stylesheet" href="{{ asset('css/banner-satutitik.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin-kegiatan.css') }}">
 </head>
 <body>
-    <header class="topbar">
-        <a class="brand" href="{{ route('admin.dashboard') }}" aria-label="SatuTitik, Dashboard">
-            <img src="{{ asset('assets/auth/student-imgVector5.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span>
-        </a>
-        <nav class="nav" aria-label="Navigasi utama">
-            <a class="active" href="{{ route('admin.dashboard') }}" aria-current="page">Dashboard</a>
-            <a href="{{ route('kegiatan.index') }}">Kelola Kegiatan</a>
-        </nav>
-        <div class="account">
-            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span>
-            <a class="account-copy" href="{{ route('profil.edit') }}" title="Profil saya"><strong>{{ $pengguna->nama_lengkap }}</strong><span>{{ $lembaga->nama_lembaga ?? 'Admin Lembaga' }}</span></a>
-            
-            <form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form>
-        </div>
-    </header>
+    @include('partials.header-halaman')
 
     <main class="admin-dashboard">
         <section class="hero greeting-banner">

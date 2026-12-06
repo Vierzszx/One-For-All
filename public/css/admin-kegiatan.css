@@ -7,29 +7,33 @@
 }
 
 .admin-dashboard {
-    padding-block: 12px 36px;
+    padding-bottom: 36px;
 }
 
-.admin-dashboard .hero.greeting-banner,
-.admin-kelola .hero.greeting-banner {
+.hero.greeting-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding: clamp(22px, 3vw, 42px);
     padding-right: clamp(140px, 22vw, 290px);
     background-size: clamp(110px, 18vw, 240px) auto, cover, cover;
 }
 
-.admin-dashboard .hero.greeting-banner {
+.admin-dashboard > .hero.greeting-banner {
     width: 100%;
 }
 
-.admin-dashboard .hero h1,
-.admin-kelola .hero h1 {
+.hero.greeting-banner h1 {
+    margin: 0 0 14px;
     font-size: clamp(28px, 3vw, 45px);
+    line-height: 1.08;
     letter-spacing: -.04em;
 }
 
-.admin-dashboard .hero p,
-.admin-kelola .hero p {
+.hero.greeting-banner p {
+    margin: 0;
     font-size: 16px;
+    line-height: 1.45;
 }
 
 .dashboard-summary,
@@ -111,8 +115,7 @@
 .admin-search input { flex: 1 1 180px; min-width: 0; padding: 9px 12px; border: 1px solid #ccd0dd; border-radius: 8px; font: inherit; }
 
 @media (min-width: 801px) {
-    body:has(.admin-dashboard) .topbar,
-    .admin-kelola .topbar { height: 64px; }
+    .hero.greeting-banner { min-height: 192px; }
 }
 
 @media (max-width: 850px) {
@@ -120,15 +123,13 @@
 }
 
 @media (max-width: 560px) {
-    .admin-dashboard .hero.greeting-banner,
-    .admin-kelola .hero.greeting-banner {
+    .hero.greeting-banner {
         padding-right: 22px;
         background-position: right 10px top 10px, center, center;
         background-size: 68px auto, cover, cover;
     }
 
-    .admin-dashboard .hero h1,
-    .admin-kelola .hero h1 { padding-right: 64px; }
+    .hero.greeting-banner h1 { padding-right: 64px; }
         .dashboard-shortcuts { grid-template-columns: 1fr; }
 }
 
@@ -141,7 +142,3 @@
     .admin-kegiatan-add { justify-self: end; }
 }
 
-/* Rapatkan identitas admin dan tombol keluar di ujung kanan. */
-.topbar .account-copy {
-    min-width: 0;
-}

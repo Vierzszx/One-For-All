@@ -14,13 +14,10 @@
     </style>
     <style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}</style>
     <link rel="stylesheet" href="{{ asset('css/banner-satutitik.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/header-halaman.css') }}">
 </head>
 <body>
-    <header class="topbar">
-        <a class="brand" href="{{ route('admin.dashboard') }}" aria-label="SatuTitik, Dashboard"><img src="{{ asset('assets/auth/student-imgVector5.svg') }}" alt="" class="brand-logo"><span>SatuTitik.</span></a>
-        <nav class="nav" aria-label="Navigasi utama"><a href="{{ route('admin.dashboard') }}">Dashboard</a><a class="active" href="{{ route('kegiatan.index') }}" aria-current="page">Kelola Kegiatan</a></nav>
-        <div class="account"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.1 0-7 2.1-7 4.5V21h14v-2.5c0-2.4-2.9-4.5-7-4.5Z"/></svg></span><a class="account-copy" href="{{ route('profil.edit') }}" title="Profil saya"><strong>{{ auth()->user()->nama_lengkap }}</strong><span>{{ \Illuminate\Support\Facades\DB::table('lembaga')->where('id_lembaga', auth()->user()->id_lembaga)->value('nama_lembaga') ?? 'Admin Lembaga' }}</span></a><form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="icon-button" type="submit" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11m-4-4 4 4-4 4"/></svg></button></form></div>
-    </header>
+    @include('partials.header-halaman')
     <main>
         <section class="hero greeting-banner"><h1>Tambah Kegiatan</h1><p>Isi detail kegiatan lembagamu. Kegiatan disimpan sebagai Draft sampai kamu menerbitkannya.</p></section>
         <section class="content">
