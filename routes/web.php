@@ -8,6 +8,7 @@ use App\Http\Middleware\PastikanAdminLembaga;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\DashboardMahasiswaController;
+use App\Http\Controllers\FavoritController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -75,4 +76,9 @@ Route::get('/admin/kegiatan/{id}/log-akses', [PendaftaranController::class, 'riw
     ->middleware(['auth', PastikanAdminLembaga::class])
     ->whereNumber('id')
     ->name('kegiatan.log-akses');
+
+Route::post('/katalog/{id}/favorit', [FavoritController::class, 'store'])
+    ->middleware('auth')
+    ->whereNumber('id')
+    ->name('favorit.store');
 

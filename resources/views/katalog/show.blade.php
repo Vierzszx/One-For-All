@@ -9,6 +9,19 @@
 <body>
     <h1>{{ $kegiatan->judul }}</h1>
 
+    @auth
+        @if (auth()->user()->peran === 'Mahasiswa')
+            <form method="POST" action="{{ route('favorit.store', ['id' => $kegiatan->id_kegiatan]) }}">
+                @csrf
+                <button type="submit">Simpan ke Favorit</button>
+            </form>
+    
+            @if (session('pesan_favorit'))
+                <p role="status">{{ session('pesan_favorit') }}</p>
+            @endif
+        @endif
+    @endauth
+
     <img
         src="{{ asset('storage/' . $kegiatan->poster) }}"
         alt="Poster {{ $kegiatan->judul }}"
