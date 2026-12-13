@@ -12,7 +12,7 @@ use App\Http\Middleware\PastikanAdminLembaga;
 use Illuminate\Support\Facades\Route;
 
 // Katalog dan detail terbuka tanpa login (SKF-F-02).
-Route::get('/', fn () => redirect()->route('login'));
+Route::get('/', fn () => redirect()->route('katalog.index'));
 
 Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog.index');
 Route::get('/katalog/{id}', [KatalogController::class, 'index'])
