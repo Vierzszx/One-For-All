@@ -51,6 +51,18 @@ class DashboardMahasiswaController extends Controller
             ->get()
             ->groupBy(fn ($akses) => Carbon::parse($akses->waktu_akses)->toDateString());
 
+        $kalender = [
+            'bulanKalender' => $bulan,
+            'hariIni' => $sekarang->toDateString(),
+            'aksesPerTanggal' => $aksesPerTanggal,
+            'tahunGrafik' => $tahun,
+        ];
+
+        if ($request->query('bagian') === 'kalender') {
+            return response()->view('mahasiswa.partials.kalender', $kalender)
+                ->header('Cache-Control', 'private, no-store');
+        }
+
         $aksesTahunan = (clone $log)
             ->where('log.waktu_akses', '>=', $awalTahun)
             ->where('log.waktu_akses', '<', $awalTahun->copy()->addYear())
@@ -64,11 +76,7 @@ class DashboardMahasiswaController extends Controller
         $tahunPertama = $awalAkses ? Carbon::parse($awalAkses)->year : $sekarang->year;
         $pilihanTahun = range($sekarang->year, min($tahunPertama, $sekarang->year));
 
-        return view('mahasiswa.dashboard', [
-            'bulanKalender' => $bulan,
-            'hariIni' => $sekarang->toDateString(),
-            'aksesPerTanggal' => $aksesPerTanggal,
-            'tahunGrafik' => $tahun,
+        return view('mahasiswa.dashboard', $kalender + [
             'pilihanTahun' => $pilihanTahun,
             'jumlahPerBulan' => $jumlahPerBulan,
             'puncakBulanan' => max(1, $jumlahPerBulan->max() ?? 0),
