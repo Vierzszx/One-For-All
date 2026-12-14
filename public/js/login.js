@@ -14,10 +14,6 @@
 
     // Validasi field wajib di browser, lalu kirim ke Laravel
     form.addEventListener("submit", function (event) {
-      if (!form.reportValidity()) {
-        event.preventDefault();
-        return;
-      }
       status.textContent = "";
       form.querySelector(".submit-button").disabled = true;
     });
