@@ -27,6 +27,11 @@ class AkunDemoSeeder extends Seeder
                 'created_at' => $waktu,
                 'updated_at' => $waktu,
             ],
+            [
+                'nama_lembaga' => 'RAION',
+                'created_at' => $waktu,
+                'updated_at' => $waktu,
+            ],
         ], ['nama_lembaga'], ['updated_at']); 
         
         DB::table('pengguna')->upsert([
@@ -67,6 +72,21 @@ class AkunDemoSeeder extends Seeder
                 'id_lembaga' => $idBcc,
                 'peran' => 'Admin Lembaga',
                 'kata_sandi_hash' => Hash::make('BCC123'),
+                'created_at' => $waktu,
+                'updated_at' => $waktu,
+            ],
+        ], ['email'], ['id_lembaga', 'updated_at']);
+
+        $idRaion = DB::table('lembaga')->where('nama_lembaga', 'RAION')->value('id_lembaga');
+
+        DB::table('pengguna')->upsert([
+            [
+                'nama_lengkap' => 'Admin Raion',
+                'nim' => null,
+                'email' => 'raion@gmail.com',
+                'id_lembaga' => $idRaion,
+                'peran' => 'Admin Lembaga',
+                'kata_sandi_hash' => Hash::make('RAION123'),
                 'created_at' => $waktu,
                 'updated_at' => $waktu,
             ],
