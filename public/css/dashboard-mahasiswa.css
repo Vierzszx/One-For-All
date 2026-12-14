@@ -111,7 +111,7 @@
 .aktivitas-dialog-status { max-width: 8em; text-align: right; }
 .aktivitas-dialog-link:focus-visible { outline: 2px solid #272849; outline-offset: 2px; }
 
-.aktivitas-kosong { margin-bottom: 0; color: #555b73; }
+.aktivitas-kosong { margin-bottom: 0; margin-top: 58px; color: #555b73; }
 
 .aktivitas-grafik {
     display: grid;
